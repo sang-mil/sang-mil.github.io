@@ -48,7 +48,7 @@ test('top nav links to the portfolio and the blog', () => {
 
 test('buildBlogPages always writes the index and one page per post', () => {
   const empty = buildBlogPages([]);
-  assert.deepEqual(Object.keys(empty).sort(), ['blog/category/bimunhak/index.html', 'blog/category/it/index.html', 'blog/index.html']);
+  assert.deepEqual(Object.keys(empty).sort(), ['blog/category/bimunhak/index.html', 'blog/category/it/index.html', 'blog/category/paper/index.html', 'blog/index.html']);
   const one = buildBlogPages([{ slug: 'hi', title: 'T', date: '2026-11-28', summary: 's', html: '<p>x</p>' }]);
   assert.deepEqual(Object.keys(one).filter((k) => !k.startsWith('blog/category/')).sort(), ['blog/hi/index.html', 'blog/index.html']);
   assert.ok(one['blog/hi/index.html'].includes('<title>T | 조상혁</title>'));

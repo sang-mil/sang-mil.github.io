@@ -82,3 +82,7 @@ test('renderPost shows a link to its category', () => {
   const html = renderPost({ slug: 'b', title: 'B', date: '2026-01-02', summary: '', html: '', category: '비문학 풀기' });
   assert.ok(html.includes('href="/blog/category/bimunhak/"'));
 });
+
+test('논문 category exists with slug paper', () => {
+  assert.ok(CATEGORIES.some((c) => c.name === '논문' && c.slug === 'paper'));
+});

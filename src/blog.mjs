@@ -5,6 +5,7 @@ import { escapeHtml as e } from './render.mjs';
 export const CATEGORIES = [
   { name: 'IT 공부', slug: 'it' },
   { name: '비문학 풀기', slug: 'bimunhak' },
+  { name: '논문', slug: 'paper' },
 ];
 
 const categoryOf = (name) => CATEGORIES.find((c) => c.name === name);
