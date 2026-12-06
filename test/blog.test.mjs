@@ -45,3 +45,40 @@ test('renderPost contains the body and a link back to /blog/', () => {
   assert.ok(html.includes('<h1>안녕</h1>'));
   assert.ok(html.includes('href="/blog/"'));
 });
+
+import { CATEGORIES, renderCategoryNav } from '../src/blog.mjs';
+
+test('parsePost reads a known category and defaults to the first one', () => {
+  const p = parsePost('2026-12-05-a.md', '---\ntitle: T\ncategory: 비문학 풀기\n---\nx');
+  assert.equal(p.category, '비문학 풀기');
+  const d = parsePost('2026-12-05-b.md', '---\ntitle: T\n---\nx');
+  assert.equal(d.category, CATEGORIES[0].name);
+});
+
+test('parsePost throws on an unknown category', () => {
+  assert.throws(() => parsePost('2026-12-05-c.md', '---\ntitle: T\ncategory: 없는 분류\n---\nx'), /category/);
+});
+
+test('renderBlogIndex filters by category and marks the current tab', () => {
+  const posts = [
+    { slug: 'a', title: 'A', date: '2026-01-01', summary: '', html: '', category: 'IT 공부' },
+    { slug: 'b', title: 'B', date: '2026-01-02', summary: '', html: '', category: '비문학 풀기' },
+  ];
+  const html = renderBlogIndex(posts, '비문학 풀기');
+  assert.ok(html.includes('/blog/b/'));
+  assert.ok(!html.includes('/blog/a/'));
+  assert.ok(html.includes('aria-current="page">비문학 풀기</a>'));
+  const all = renderBlogIndex(posts);
+  assert.ok(all.includes('/blog/a/') && all.includes('/blog/b/'));
+  assert.ok(all.includes('aria-current="page">전체</a>'));
+});
+
+test('category nav links every category page', () => {
+  const nav = renderCategoryNav();
+  for (const c of CATEGORIES) assert.ok(nav.includes(`href="/blog/category/${c.slug}/"`));
+});
+
+test('renderPost shows a link to its category', () => {
+  const html = renderPost({ slug: 'b', title: 'B', date: '2026-01-02', summary: '', html: '', category: '비문학 풀기' });
+  assert.ok(html.includes('href="/blog/category/bimunhak/"'));
+});

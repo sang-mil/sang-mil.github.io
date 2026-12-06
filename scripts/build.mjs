@@ -3,7 +3,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import path from 'node:path';
 import { content } from '../src/content.mjs';
 import { renderBody, escapeHtml } from '../src/render.mjs';
-import { parsePost, renderBlogIndex, renderPost } from '../src/blog.mjs';
+import { parsePost, renderBlogIndex, renderPost, CATEGORIES } from '../src/blog.mjs';
 
 const e = escapeHtml;
 
@@ -54,6 +54,13 @@ export function buildBlogPages(posts) {
       body: renderBlogIndex(posts),
     }),
   };
+  for (const c of CATEGORIES) {
+    pages[`blog/category/${c.slug}/index.html`] = layout({
+      title: `${c.name} | ${name}`,
+      description: `${name}의 블로그 · ${c.name}`,
+      body: renderBlogIndex(posts, c.name),
+    });
+  }
   for (const p of posts) {
     pages[`blog/${p.slug}/index.html`] = layout({
       title: `${p.title} | ${name}`,

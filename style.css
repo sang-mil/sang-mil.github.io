@@ -98,6 +98,16 @@ footer { color: var(--muted); font-size: 0.85rem; padding-top: 28px; padding-bot
 .card h3 a { color: var(--fg); }
 .card h3 a:hover { color: var(--accent); }
 
+
+.cat-nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 18px; }
+.cat-nav a { border: 1px solid var(--line); border-radius: 999px; padding: 2px 12px; font-size: 0.9rem; color: var(--muted); }
+.cat-nav a:hover { color: var(--accent); border-color: var(--accent); text-decoration: none; }
+.cat-nav a[aria-current="page"] { color: var(--accent); border-color: var(--accent); background: var(--accent-soft); font-weight: 600; }
+.post-body details { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; margin: 24px 0 10px; }
+.post-body summary { cursor: pointer; font-weight: 600; }
+.post-body table { border-collapse: collapse; margin: 10px 0; font-size: 0.95rem; }
+.post-body th, .post-body td { border: 1px solid var(--line); padding: 4px 10px; }
+
 .post-body { margin-top: 16px; overflow-wrap: anywhere; }
 .post-body img { max-width: 100%; height: auto; }
 .post-body pre { overflow-x: auto; padding: 12px; border: 1px solid var(--line); border-radius: 8px; font-size: 0.9rem; }

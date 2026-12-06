@@ -1,5 +1,6 @@
 ---
 title: SQL 기초: SELECT부터 GROUP BY까지
+category: IT 공부
 date: 2026-12-06
 summary: SQL을 거의 모르는 상태에서 SELECT, WHERE, AND/OR, ORDER BY, 집계 함수, GROUP BY, UPDATE를 하루에 배웠다. 가장 헷갈린 건 GROUP BY와 ORDER BY의 차이였다.
 ---
