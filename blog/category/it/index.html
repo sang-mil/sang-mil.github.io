@@ -22,6 +22,16 @@
   <h1 class="page-title">IT 공부</h1>
   <nav class="cat-nav" aria-label="카테고리"><a href="/blog/">전체</a><a href="/blog/category/it/" aria-current="page">IT 공부</a><a href="/blog/category/bimunhak/">비문학 풀기</a><a href="/blog/category/paper/">논문</a></nav>
   <article class="card reveal">
+    <h3><a href="/blog/db-race-condition-atomic-update/">동시성: 포인트 1000에 +500과 −300이 동시에 오면</a></h3>
+    <p class="meta">2026-12-08 · IT 공부</p>
+    <p>읽기→계산→저장을 락 없이 하면 최종 포인트는 1200, 1500, 700 중 하나가 된다. 가능한 순서 6가지를 SQLite로 전부 돌려 보고, UPDATE 한 문장으로 고쳤다.</p>
+  </article>
+  <article class="card reveal">
+    <h3><a href="/blog/memory-stack-heap-reference/">메모리: 스택과 힙, 함수가 끝나도 배열이 남는 이유</a></h3>
+    <p class="meta">2026-12-08 · IT 공부</p>
+    <p>함수가 끝나면 지역 변수는 사라지는데, 그 함수가 만든 배열은 왜 남을까. 돌려받는 건 배열이 아니라 참조(주소)이고, 누군가 그 주소를 들고 있는 한 GC가 치우지 않는다.</p>
+  </article>
+  <article class="card reveal">
     <h3><a href="/blog/cs-map-01-big-picture/">CS 전체 지도 01강: 네 과목은 하나의 시스템이다</a></h3>
     <p class="meta">2026-12-06 · IT 공부</p>
     <p>컴퓨터 구조·운영체제·자료구조와 알고리즘·프로그래밍을 한 장의 지도로 잇고, 변수 하나를 세 층에서 따라가 봤다. 11월 17일 시험 82점으로 통과한 기록.</p>
