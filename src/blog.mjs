@@ -6,6 +6,7 @@ export const CATEGORIES = [
   { name: 'IT 공부', slug: 'it' },
   { name: '비문학 풀기', slug: 'bimunhak' },
   { name: '논문', slug: 'paper' },
+  { name: '비즈니스 모델', slug: 'bm' },
 ];
 
 const categoryOf = (name) => CATEGORIES.find((c) => c.name === name);
