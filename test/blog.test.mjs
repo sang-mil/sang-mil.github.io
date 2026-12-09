@@ -86,3 +86,7 @@ test('renderPost shows a link to its category', () => {
 test('논문 category exists with slug paper', () => {
   assert.ok(CATEGORIES.some((c) => c.name === '논문' && c.slug === 'paper'));
 });
+
+test('비즈니스 모델 category exists with slug bm', () => {
+  assert.ok(CATEGORIES.some((c) => c.name === '비즈니스 모델' && c.slug === 'bm'));
+});
