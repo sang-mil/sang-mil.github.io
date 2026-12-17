@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IT 공부 Day 13: HTTP 메서드와 상태 코드 · SQL 날짜 함수(TO_CHAR) | 조상혁</title>
+<meta name="description" content="POST는 두 번 보내면 두 번 처리된다. 같은 요청을 다시 보내도 안전한지가 메서드를 가르는 기준이고, 상태 코드는 누가 고쳐야 하는지를 알려 준다. SQL은 TO_CHAR로 날짜를 글자로 바꿔 월별로 묶었다.">
+<meta property="og:title" content="IT 공부 Day 13: HTTP 메서드와 상태 코드 · SQL 날짜 함수(TO_CHAR) | 조상혁">
+<meta property="og:description" content="POST는 두 번 보내면 두 번 처리된다. 같은 요청을 다시 보내도 안전한지가 메서드를 가르는 기준이고, 상태 코드는 누가 고쳐야 하는지를 알려 준다. SQL은 TO_CHAR로 날짜를 글자로 바꿔 월별로 묶었다.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="/style.css">
+<script>document.documentElement.classList.add('js')</script>
+<script src="/enhance.js" defer></script>
+</head>
+<body>
+<div class="progress" aria-hidden="true"></div>
+<header class="topnav">
+  <nav><a href="/">포트폴리오</a><a href="/blog/">블로그</a></nav>
+</header>
+<main>
+<section id="post">
+  <p><a href="/blog/">← 블로그</a></p>
+  <h1 class="page-title">IT 공부 Day 13: HTTP 메서드와 상태 코드 · SQL 날짜 함수(TO_CHAR)</h1>
+  <p class="meta">2026-12-17 · <a href="/blog/category/it/">IT 공부</a></p>
+  <div class="post-body"><h2>들어가며</h2>
+<p>12월 16일의 공부 정리다. 아침에는 IT 개념, 저녁에는 SQL 문제를 풀었다.</p>
+<ul>
+<li><strong>IT 범위</strong>: Day 13 HTTP 메서드(GET·POST·PUT·PATCH·DELETE)와 상태 코드(2xx~5xx)</li>
+<li><strong>SQL 범위</strong>: 날짜 함수와 형 변환, <code>TO_CHAR(날짜, &#39;형식&#39;)</code></li>
+<li><strong>공부 방식</strong>: 강의 없이 튜터(Claude)와 문답으로 공부했다.</li>
+<li><strong>결과</strong>: SQL 두 문제는 부분 정답 1개, 오답 1개였다. IT 확인 문제(타임아웃 난 <code>POST /orders</code>를 다시 보내도 되는가)는 <strong>아직 답하지 않았다</strong>. 그래서 이 글의 IT 부분은 강의 정리다.</li>
+<li>그림의 노랑은 요청(입력), 파랑은 처리, 초록 원통은 저장, 빨강은 실패다.</li>
+</ul>
+<h2>IT 핵심: HTTP 메서드와 상태 코드</h2>
+<p>메서드는 서버의 자원에 <strong>무엇을 하고 싶은지</strong>를 말하는 동사이고, 상태 코드는 <strong>결과가 어땠는지</strong> 알려 주는 3자리 숫자다.</p>
+<h3>메서드는 &quot;다시 보내도 안전한가&quot;로 나뉜다</h3>
+<table>
+<thead>
+<tr>
+<th>메서드</th>
+<th>서버 상태를 바꾸나</th>
+<th>멱등</th>
+<th>용도</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>GET</td>
+<td>아니오</td>
+<td>예</td>
+<td>조회</td>
+</tr>
+<tr>
+<td>POST</td>
+<td>예</td>
+<td><strong>아니오</strong></td>
+<td>생성, 처리 요청</td>
+</tr>
+<tr>
+<td>PUT</td>
+<td>예</td>
+<td>예</td>
+<td>통째로 교체</td>
+</tr>
+<tr>
+<td>PATCH</td>
+<td>예</td>
+<td>보장 안 됨</td>
+<td>일부 수정</td>
+</tr>
+<tr>
+<td>DELETE</td>
+<td>예</td>
+<td>예</td>
+<td>삭제</td>
+</tr>
+</tbody></table>
+<ul>
+<li>멱등은 <strong>응답이 아니라 서버 상태</strong>가 같다는 뜻이다. DELETE를 두 번 보내면 두 번째 응답은 404일 수 있지만, &quot;그 자원이 없다&quot;는 결과는 같다.</li>
+<li>이게 중요한 이유는 네트워크에서 요청은 도착했는데 <strong>응답만 사라지는</strong> 일이 흔하기 때문이다. 클라이언트는 성공했는지 모르니 다시 보내야 하는데, 멱등한 메서드는 그래도 안전하고 POST는 아니다.</li>
+<li>GET은 서버 상태를 바꾸면 안 된다. 브라우저 미리 읽기, 검색 크롤러, 캐시가 GET을 마음대로 부르기 때문이다. <code>GET /delete?id=3</code> 같은 주소를 만들면 크롤러가 지나가기만 해도 데이터가 지워질 수 있다.</li>
+</ul>
+<h3>상태 코드는 &quot;누가 고쳐야 하나&quot;로 나뉜다</h3>
+<table>
+<thead>
+<tr>
+<th>계열</th>
+<th>뜻</th>
+<th>자주 보는 것</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>2xx</td>
+<td>성공</td>
+<td>200 OK, 201 Created, 204 No Content</td>
+</tr>
+<tr>
+<td>3xx</td>
+<td>다른 곳으로</td>
+<td>301 영구 이동, 302 임시 이동, 304 캐시 그대로 써라</td>
+</tr>
+<tr>
+<td>4xx</td>
+<td>클라이언트 쪽 문제</td>
+<td>400 형식 오류, 401 인증 안 됨, 403 권한 없음, 404 없음, 409 충돌, 429 너무 많음</td>
+</tr>
+<tr>
+<td>5xx</td>
+<td>서버 쪽 문제</td>
+<td>500 내부 오류, 502 뒤 서버가 이상한 응답, 503 과부하·점검, 504 뒤 서버 시간 초과</td>
+</tr>
+</tbody></table>
+<p>4xx와 5xx를 나눈 이유는 <strong>재시도의 의미가 달라서</strong>다. 400이나 404는 같은 요청을 다시 보내도 똑같이 실패한다. 429, 503, 504는 잠시 뒤 다시 하면 될 수 있다.</p>
+<h3>실무: POST를 사실상 멱등하게 만들기</h3>
+<p>결제나 주문 API는 요청마다 고유한 <code>Idempotency-Key</code>를 헤더에 담게 한다. 서버는 같은 키가 다시 오면 새로 처리하지 않고 첫 결과를 그대로 돌려준다. 타임아웃 뒤 자동 재시도를 해도 이중 결제가 생기지 않는다.</p>
+<div class="diagram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 318" width="400" style="display:block;margin:20px auto;max-width:100%;height:auto" role="img" aria-label="앱이 POST /orders를 Idempotency-Key abc와 함께 보내고 서버가 주문 1건을 만들지만 응답이 사라진다. 앱이 같은 키로 다시 보내면 서버는 새로 만들지 않고 첫 결과를 돌려줘 주문은 1건으로 남는다" font-family="system-ui,-apple-system,'Segoe UI','Noto Sans KR','Apple SD Gothic Neo',sans-serif"><title>앱이 POST /orders를 Idempotency-Key abc와 함께 보내고 서버가 주문 1건을 만들지만 응답이 사라진다. 앱이 같은 키로 다시 보내면 서버는 새로 만들지 않고 첫 결과를 돌려줘 주문은 1건으로 남는다</title><defs><marker id="fig-idem-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4472C4"/></marker><marker id="fig-idem-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#D64545"/></marker></defs><text x="68" y="18" font-size="11" font-weight="700" fill="currentColor" text-anchor="middle" dominant-baseline="central">주문 앱</text><text x="272" y="18" font-size="11" font-weight="700" fill="currentColor" text-anchor="middle" dominant-baseline="central">서버</text><rect x="16" y="36" width="110" height="40" rx="8" fill="#F4C542" stroke="#1F2937"/><text x="71.0" y="49.0" font-size="11" font-weight="600" fill="#000" text-anchor="middle" dominant-baseline="central">POST /orders</text><text x="71.0" y="63.0" font-size="11" font-weight="600" fill="#000" text-anchor="middle" dominant-baseline="central">키: abc</text><path d="M126,56 L218,56" fill="none" stroke="#4472C4" stroke-width="1.5" marker-end="url(#fig-idem-a)"/><rect x="220" y="36" width="104" height="40" rx="8" fill="#4F71BE" stroke="#1F2937"/><text x="272.0" y="49.0" font-size="11" font-weight="600" fill="#fff" text-anchor="middle" dominant-baseline="central">주문 1 생성</text><text x="272.0" y="63.0" font-size="11" font-weight="600" fill="#fff" text-anchor="middle" dominant-baseline="central">키 abc 저장</text><path d="M218,100 L130,100" fill="none" stroke="#D64545" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#fig-idem-r)"/><text x="174" y="90" font-size="10" font-weight="400" fill="#D64545" text-anchor="middle" dominant-baseline="central">응답 사라짐</text><rect x="16" y="86" width="110" height="30" rx="8" fill="#D64545" stroke="#1F2937"/><text x="71.0" y="101.0" font-size="11" font-weight="600" fill="#fff" text-anchor="middle" dominant-baseline="central">타임아웃</text><rect x="16" y="136" width="110" height="40" rx="8" fill="#F4C542" stroke="#1F2937"/><text x="71.0" y="149.0" font-size="11" font-weight="600" fill="#000" text-anchor="middle" dominant-baseline="central">다시 POST</text><text x="71.0" y="163.0" font-size="11" font-weight="600" fill="#000" text-anchor="middle" dominant-baseline="central">같은 키: abc</text><path d="M126,156 L218,156" fill="none" stroke="#4472C4" stroke-width="1.5" marker-end="url(#fig-idem-a)"/><rect x="220" y="136" width="104" height="40" rx="8" fill="#4F71BE" stroke="#1F2937"/><text x="272.0" y="149.0" font-size="11" font-weight="600" fill="#fff" text-anchor="middle" dominant-baseline="central">키 abc 있음</text><text x="272.0" y="163.0" font-size="11" font-weight="600" fill="#fff" text-anchor="middle" dominant-baseline="central">새로 안 만듦</text><path d="M218,200 L128,200" fill="none" stroke="#4472C4" stroke-width="1.5" marker-end="url(#fig-idem-a)"/><text x="174" y="190" font-size="10" font-weight="400" fill="currentColor" text-anchor="middle" dominant-baseline="central">201 · 주문 1</text><rect x="16" y="186" width="110" height="30" rx="8" fill="#4F71BE" stroke="#1F2937"/><text x="71.0" y="201.0" font-size="11" font-weight="600" fill="#fff" text-anchor="middle" dominant-baseline="central">성공 확인</text><path d="M110,238 A60.0,6 0 0 0 230,238 V268 A60.0,6 0 0 1 110,268 Z" fill="#4FAD5B" stroke="#1F2937"/><ellipse cx="170.0" cy="238" rx="60.0" ry="6" fill="#4FAD5B" stroke="#1F2937"/><text x="170.0" y="256.0" font-size="11" font-weight="600" fill="#fff" text-anchor="middle" dominant-baseline="central">주문 1건</text><text x="170" y="296" font-size="11" font-weight="400" fill="currentColor" text-anchor="middle" dominant-baseline="central">키가 없으면 같은 재시도로 2건이 생겼다</text></svg></div><h2>SQL 핵심: TO_CHAR</h2>
+<p><code>TO_CHAR(날짜, &#39;형식&#39;)</code>은 날짜를 정한 모양의 <strong>글자</strong>로 바꾼다(Oracle).</p>
+<table>
+<thead>
+<tr>
+<th>형식</th>
+<th>뜻</th>
+<th><code>2026-03-02</code> →</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>YYYY</code></td>
+<td>연 4자리</td>
+<td>2026</td>
+</tr>
+<tr>
+<td><code>MM</code></td>
+<td>월 2자리</td>
+<td>03</td>
+</tr>
+<tr>
+<td><code>DD</code></td>
+<td>일 2자리</td>
+<td>02</td>
+</tr>
+<tr>
+<td><code>&#39;YYYY.MM&#39;</code></td>
+<td>섞어 쓰기</td>
+<td>2026.03</td>
+</tr>
+<tr>
+<td><code>&#39;YYYY-MM&#39;</code></td>
+<td>월별로 묶을 때</td>
+<td>2026-03</td>
+</tr>
+</tbody></table>
+<p>반대 방향(글자 → 날짜)은 <code>TO_DATE(&#39;2026-03-02&#39;, &#39;YYYY-MM-DD&#39;)</code>, 지금 시각은 <code>SYSDATE</code>다.</p>
+<p><strong>월별로 묶을 때는 GROUP BY에도 같은 식을 쓴다.</strong> <code>GROUP BY join_date</code>는 날짜 그대로 묶으니 날짜마다 한 그룹이 된다. 월별로 묶으려면 <code>GROUP BY TO_CHAR(join_date, &#39;YYYY-MM&#39;)</code>처럼 SELECT와 같은 식으로 묶는다. Oracle은 GROUP BY에서 SELECT의 별명(<code>ym</code>)을 쓸 수 없다.</p>
+<h2>예제</h2>
+<p>모두 직접 실행해 출력을 확인했다. (측정 조건: 내 노트북이 아니라 클라우드 리눅스)</p>
+<h3>1. 같은 요청을 두 번 보내 보기 (Python)</h3>
+<p>로컬에 작은 주문 서버를 띄우고 요청을 보냈다. 응답이 사라지는 상황 자체는 흉내 내지 않았고, &quot;다시 보냈을 때&quot; 서버 상태만 비교했다.</p>
+<table>
+<thead>
+<tr>
+<th>보낸 것</th>
+<th>응답 코드</th>
+<th>주문 수</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>GET /orders</code></td>
+<td>200</td>
+<td></td>
+</tr>
+<tr>
+<td><code>GET /nothing</code></td>
+<td>404</td>
+<td></td>
+</tr>
+<tr>
+<td><code>POST /orders</code> 두 번, 키 없음</td>
+<td>201, 201</td>
+<td><strong>2건</strong></td>
+</tr>
+<tr>
+<td><code>POST /orders</code> 두 번, 같은 <code>Idempotency-Key</code></td>
+<td>201, 201</td>
+<td><strong>1건</strong></td>
+</tr>
+<tr>
+<td><code>DELETE /orders/1</code> 두 번</td>
+<td>204, 404</td>
+<td>0건</td>
+</tr>
+</tbody></table>
+<p>키가 없는 POST는 재시도가 그대로 주문 1건을 더 만들었다. DELETE는 두 번째 응답이 404로 달라졌지만, 결과(주문이 없음)는 같았다.</p>
+<h3>2. 문제 2를 SQLite로 다시 풀어 보기</h3>
+<p>SQLite에는 <code>TO_CHAR</code>가 없어서 같은 일을 하는 <code>strftime(&#39;%Y-%m&#39;, join_date)</code>로 바꿔 실행했다(SQLite 3.53.1). 테이블은 문제와 같은 member 5행이다.</p>
+<table>
+<thead>
+<tr>
+<th>member_id</th>
+<th>name</th>
+<th>join_date</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>지아</td>
+<td>2026-01-15</td>
+</tr>
+<tr>
+<td>2</td>
+<td>민준</td>
+<td>2026-03-02</td>
+</tr>
+<tr>
+<td>3</td>
+<td>서연</td>
+<td>2026-03-28</td>
+</tr>
+<tr>
+<td>4</td>
+<td>도윤</td>
+<td>2026-01-30</td>
+</tr>
+<tr>
+<td>5</td>
+<td>하은</td>
+<td>2026-03-30</td>
+</tr>
+</tbody></table>
+<pre><code class="language-sql">-- 쉼표를 별명 앞에 두면
+SELECT strftime(&#39;%Y-%m&#39;, join_date), AS ym, COUNT(*) AS cnt FROM member GROUP BY join_date;
+-- 오류: near &quot;AS&quot;: syntax error
+
+-- 쉼표만 고치고 GROUP BY join_date 그대로 두면: 5그룹
+-- (2026-01, 1) (2026-01, 1) (2026-03, 1) (2026-03, 1) (2026-03, 1)
+
+-- 월 식으로 묶으면: 2그룹
+SELECT strftime(&#39;%Y-%m&#39;, join_date) AS ym, COUNT(*) AS cnt
+FROM member
+GROUP BY strftime(&#39;%Y-%m&#39;, join_date)
+ORDER BY ym;
+-- (2026-01, 2) (2026-03, 3)
+</code></pre>
+<p>같은 2026-01이 두 줄로 나오는 게 <code>GROUP BY join_date</code>의 정체다. 묶는 기준이 15일, 30일처럼 서로 다른 날짜라서 하나로 합쳐지지 않는다.</p>
+<h2>내가 헷갈렸던 것</h2>
+<h3>SQL 문제 1: 부분 정답</h3>
+<p>이름과 가입일을 <code>2026.01</code> 모양으로, member_id 순으로 보이는 문제였다.</p>
+<pre><code class="language-sql">SELECT name, TO_CHAR(join_date,&#39;YYYY.MM&#39;) AS join_ym
+FROM member
+</code></pre>
+<p><code>TO_CHAR</code>와 형식은 맞았다. 문제에 있던 &quot;member_id 순&quot; 조건(<code>ORDER BY member_id</code>)과 문장 끝 <code>;</code>을 빠뜨렸다.</p>
+<h3>SQL 문제 2: 오답</h3>
+<p>가입한 달별 가입자 수를 달이 빠른 순으로 보이는 문제였다.</p>
+<pre><code class="language-sql">SELECT TO_CHAR(join_date,&#39;YYYY-MM&#39;), AS ym 
+          COUNT(TO_CHAR(join_date,&#39;MM&#39;)) AS cnt
+FROM member
+GROUP BY join_date
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>고칠 곳</th>
+<th>내가 쓴 것</th>
+<th>바른 것</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>쉼표 위치</td>
+<td><code>TO_CHAR(...), AS ym</code></td>
+<td><code>TO_CHAR(...) AS ym,</code> (별명 뒤에 쉼표)</td>
+</tr>
+<tr>
+<td>묶는 기준</td>
+<td><code>GROUP BY join_date</code></td>
+<td><code>GROUP BY TO_CHAR(join_date, &#39;YYYY-MM&#39;)</code></td>
+</tr>
+<tr>
+<td>개수 세기</td>
+<td><code>COUNT(TO_CHAR(join_date,&#39;MM&#39;))</code></td>
+<td><code>COUNT(*)</code> (결과는 같지만 불필요)</td>
+</tr>
+<tr>
+<td>정렬</td>
+<td>없음</td>
+<td><code>ORDER BY ym</code></td>
+</tr>
+</tbody></table>
+<p><code>TO_CHAR</code> 형식과 별명은 맞았다. 가장 큰 실수는 <strong>묶는 기준</strong>이었다. 월로 바꾼 건 SELECT에서만이고, GROUP BY는 여전히 날짜 그대로였다.</p>
+<h3>두 문제에 공통으로 빠진 것</h3>
+<p>정렬 조건과 문장 끝 <code>;</code>이 두 문제 모두에서 빠졌다. 12월 15일 문제에서도 <code>ORDER BY DESC</code>처럼 정렬 쪽에서 감점이 있었다. 문제의 &quot;~순&quot;이라는 말을 보면 바로 <code>ORDER BY</code>를 적는 습관이 필요하다.</p>
+<h3>IT 확인 문제: 아직 안 풀었다</h3>
+<p>타임아웃 난 <code>POST /orders</code>를 앱이 자동으로 다시 보내려 할 때 알맞은 설명을 고르는 문제다. 풀면 이 글에 답과 채점을 덧붙인다.</p>
+<h2>정리 3줄</h2>
+<ol>
+<li>GET·PUT·DELETE는 다시 보내도 서버 상태가 같고(멱등), POST는 아니다. 그래서 주문·결제 POST는 <code>Idempotency-Key</code>로 중복을 막는다.</li>
+<li>4xx는 클라이언트가 고칠 문제라 재시도해도 소용없고, 429·503·504는 잠시 뒤 재시도할 만하다.</li>
+<li><code>TO_CHAR(날짜, &#39;YYYY-MM&#39;)</code>로 월별로 묶을 때는 GROUP BY에도 같은 식을 쓰고, &quot;~순&quot;이 보이면 ORDER BY를 잊지 않는다.</li>
+</ol>
+<h2>출처</h2>
+<ul>
+<li>MDN, HTTP request methods: <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods">developer.mozilla.org</a></li>
+<li>MDN, HTTP response status codes: <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Status">developer.mozilla.org</a></li>
+<li>RFC 9110 HTTP Semantics, 9.2.2 Idempotent Methods: <a href="https://www.rfc-editor.org/rfc/rfc9110#section-9.2.2">rfc-editor.org</a></li>
+<li>Oracle Database SQL Language Reference, TO_CHAR (datetime): <a href="https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/TO_CHAR-datetime.html">docs.oracle.com</a></li>
+<li>SQLite, Date And Time Functions: <a href="https://www.sqlite.org/lang_datefunc.html">sqlite.org</a></li>
+<li>강의 없이 튜터와 문답으로 공부했다. 예제 결과는 직접 실행한 것이다.</li>
+</ul>
+</div>
+</section>
+</main>
+<footer><p>© 조상혁</p></footer>
+</body>
+</html>
