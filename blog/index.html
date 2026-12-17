@@ -23,7 +23,7 @@
   <nav class="cat-nav" aria-label="카테고리"><a href="/blog/" aria-current="page">전체</a><a href="/blog/category/it/">IT 공부</a><a href="/blog/category/bimunhak/">비문학 풀기</a><a href="/blog/category/paper/">논문</a><a href="/blog/category/bm/">비즈니스 모델</a></nav>
   <article class="card reveal">
     <h3><a href="/blog/it-day13-http-methods-to-char/">IT 공부 Day 13: HTTP 메서드와 상태 코드 · SQL 날짜 함수(TO_CHAR)</a></h3>
-    <p class="meta">2026-12-17 · IT 공부</p>
+    <p class="meta">2026-12-16 · IT 공부</p>
     <p>POST는 두 번 보내면 두 번 처리된다. 같은 요청을 다시 보내도 안전한지가 메서드를 가르는 기준이고, 상태 코드는 누가 고쳐야 하는지를 알려 준다. SQL은 TO_CHAR로 날짜를 글자로 바꿔 월별로 묶었다.</p>
   </article>
   <article class="card reveal">
@@ -72,14 +72,14 @@
     <p>읽기→계산→저장을 락 없이 하면 최종 포인트는 1200, 1500, 700 중 하나가 된다. 가능한 순서 6가지를 SQLite로 전부 돌려 보고, UPDATE 한 문장으로 고쳤다.</p>
   </article>
   <article class="card reveal">
-    <h3><a href="/blog/memory-stack-heap-reference/">메모리: 스택과 힙, 함수가 끝나도 배열이 남는 이유</a></h3>
-    <p class="meta">2026-12-08 · IT 공부</p>
-    <p>함수가 끝나면 지역 변수는 사라지는데, 그 함수가 만든 배열은 왜 남을까. 돌려받는 건 배열이 아니라 참조(주소)이고, 누군가 그 주소를 들고 있는 한 GC가 치우지 않는다.</p>
-  </article>
-  <article class="card reveal">
     <h3><a href="/blog/bimunhak-enzymes-inhibition/">비문학 풀기 (과학·기술): 효소의 작용 원리와 두 가지 저해 방식</a></h3>
     <p class="meta">2026-12-07 · 비문학 풀기</p>
     <p>활성화 에너지, 효소의 결합 모형, 반응 속도의 조건, 경쟁적·비경쟁적 저해를 다룬 과학·기술 지문. 5지선다 4문항, 나는 4/4. 처음으로 다 맞혔다.</p>
+  </article>
+  <article class="card reveal">
+    <h3><a href="/blog/memory-stack-heap-reference/">메모리: 스택과 힙, 함수가 끝나도 배열이 남는 이유</a></h3>
+    <p class="meta">2026-12-07 · IT 공부</p>
+    <p>함수가 끝나면 지역 변수는 사라지는데, 그 함수가 만든 배열은 왜 남을까. 돌려받는 건 배열이 아니라 참조(주소)이고, 누군가 그 주소를 들고 있는 한 GC가 치우지 않는다.</p>
   </article>
   <article class="card reveal">
     <h3><a href="/blog/bimunhak-act-rule-utilitarianism/">비문학 풀기 (인문): 행위 공리주의와 규칙 공리주의, 공리를 적용하는 두 방식</a></h3>
@@ -92,34 +92,9 @@
     <p>외부 효과, 피구세, 코즈의 협상, 배출권 거래제를 다룬 사회 지문. 5지선다 4문항, 나는 3/4. 내용 일치 1번에서 틀렸다.</p>
   </article>
   <article class="card reveal">
-    <h3><a href="/blog/cs-map-01-big-picture/">CS 전체 지도 01강: 네 과목은 하나의 시스템이다</a></h3>
-    <p class="meta">2026-12-06 · IT 공부</p>
-    <p>컴퓨터 구조·운영체제·자료구조와 알고리즘·프로그래밍을 한 장의 지도로 잇고, 변수 하나를 세 층에서 따라가 봤다. 11월 17일 시험 82점으로 통과한 기록.</p>
-  </article>
-  <article class="card reveal">
-    <h3><a href="/blog/cs-map-02-memory-hierarchy/">CS 전체 지도 02강: 부품 스펙에서 메모리 계층까지</a></h3>
-    <p class="meta">2026-12-06 · IT 공부</p>
-    <p>내 노트북 사양표를 직접 읽고, SSD에서 CPU까지 데이터가 올라가는 길, 캐시 미스와 페이지 폴트, 1TB가 931GB로 보이는 이유, 스왑과 지역성을 정리했다. 시험은 세 번 다 80점을 못 넘었다.</p>
-  </article>
-  <article class="card reveal">
-    <h3><a href="/blog/it-level-test-and-api/">IT 기초 레벨 테스트 8/10과 Day 1 API</a></h3>
-    <p class="meta">2026-12-06 · IT 공부</p>
-    <p>객관식 10문항 레벨 테스트에서 틀린 두 문제(스레드 메모리, 이진 탐색)와, 공부 첫날 주제였던 API를 정리했다. 이진 탐색은 100만 개에서 20번이면 끝난다.</p>
-  </article>
-  <article class="card reveal">
     <h3><a href="/blog/java-part1-ch6-bits-to-objects/">자바 스터디 Part1 6장: 비트에서 객체까지 (+ 3.4·4.2·5.1)</a></h3>
     <p class="meta">2026-12-06 · IT 공부</p>
     <p>컴파일 오류와 실행 오류, 변수와 상수, JDK·JRE·JVM, 그리고 6장의 자료형·부동소수점·객체·인코딩. 12월 4일 시험 70%로 통과한 기록.</p>
-  </article>
-  <article class="card reveal">
-    <h3><a href="/blog/os-process-thread/">운영체제: 프로세스와 스레드, 그리고 경쟁 상태</a></h3>
-    <p class="meta">2026-12-06 · IT 공부</p>
-    <p>프로세스는 메모리를 따로 갖고 스레드는 힙을 함께 쓴다. count += 1이 왜 값을 잃어버리는지, CPython에서 언제 스레드를 쓰고 언제 프로세스를 쓰는지 직접 돌려 봤다.</p>
-  </article>
-  <article class="card reveal">
-    <h3><a href="/blog/sql-basics-select-group-by/">SQL 기초: SELECT부터 GROUP BY까지</a></h3>
-    <p class="meta">2026-12-06 · IT 공부</p>
-    <p>SQL을 거의 모르는 상태에서 SELECT, WHERE, AND/OR, ORDER BY, 집계 함수, GROUP BY, UPDATE를 하루에 배웠다. 가장 헷갈린 건 GROUP BY와 ORDER BY의 차이였다.</p>
   </article>
   <article class="card reveal">
     <h3><a href="/blog/bimunhak-information-asymmetry/">비문학 풀기 (사회): 정보 비대칭과 역선택, 그리고 그 대응</a></h3>
@@ -137,9 +112,34 @@
     <p>대칭 키와 공개 키, 전자 서명, 인증서, 두 방식의 결합을 다룬 과학·기술 지문. 5지선다 4문항, 나는 3/4. 내용 일치 1번에서 틀렸다.</p>
   </article>
   <article class="card reveal">
+    <h3><a href="/blog/it-level-test-and-api/">IT 기초 레벨 테스트 8/10과 Day 1 API</a></h3>
+    <p class="meta">2026-12-05 · IT 공부</p>
+    <p>객관식 10문항 레벨 테스트에서 틀린 두 문제(스레드 메모리, 이진 탐색)와, 공부 첫날 주제였던 API를 정리했다. 이진 탐색은 100만 개에서 20번이면 끝난다.</p>
+  </article>
+  <article class="card reveal">
+    <h3><a href="/blog/os-process-thread/">운영체제: 프로세스와 스레드, 그리고 경쟁 상태</a></h3>
+    <p class="meta">2026-12-05 · IT 공부</p>
+    <p>프로세스는 메모리를 따로 갖고 스레드는 힙을 함께 쓴다. count += 1이 왜 값을 잃어버리는지, CPython에서 언제 스레드를 쓰고 언제 프로세스를 쓰는지 직접 돌려 봤다.</p>
+  </article>
+  <article class="card reveal">
+    <h3><a href="/blog/sql-basics-select-group-by/">SQL 기초: SELECT부터 GROUP BY까지</a></h3>
+    <p class="meta">2026-12-05 · IT 공부</p>
+    <p>SQL을 거의 모르는 상태에서 SELECT, WHERE, AND/OR, ORDER BY, 집계 함수, GROUP BY, UPDATE를 하루에 배웠다. 가장 헷갈린 건 GROUP BY와 ORDER BY의 차이였다.</p>
+  </article>
+  <article class="card reveal">
     <h3><a href="/blog/java-part1-ch1-3-basics/">자바 스터디 Part1 1~3장: 코드를 치기 전에 알아야 할 것들</a></h3>
     <p class="meta">2026-11-28 · IT 공부</p>
     <p>경로와 PATH, CPU와 RAM, 연산, 학습 순서, 바이트코드와 JVM. 1.1·1.2·1.3·1.4, 2.1·2.2·2.3, 3.1을 공부하고 재시험 75%로 통과한 기록.</p>
+  </article>
+  <article class="card reveal">
+    <h3><a href="/blog/cs-map-01-big-picture/">CS 전체 지도 01강: 네 과목은 하나의 시스템이다</a></h3>
+    <p class="meta">2026-11-17 · IT 공부</p>
+    <p>컴퓨터 구조·운영체제·자료구조와 알고리즘·프로그래밍을 한 장의 지도로 잇고, 변수 하나를 세 층에서 따라가 봤다. 11월 17일 시험 82점으로 통과한 기록.</p>
+  </article>
+  <article class="card reveal">
+    <h3><a href="/blog/cs-map-02-memory-hierarchy/">CS 전체 지도 02강: 부품 스펙에서 메모리 계층까지</a></h3>
+    <p class="meta">2026-11-17 · IT 공부</p>
+    <p>내 노트북 사양표를 직접 읽고, SSD에서 CPU까지 데이터가 올라가는 길, 캐시 미스와 페이지 폴트, 1TB가 931GB로 보이는 이유, 스왑과 지역성을 정리했다. 시험은 세 번 다 80점을 못 넘었다.</p>
   </article>
 </section>
 </main>
