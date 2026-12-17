@@ -27,6 +27,31 @@
     <p>POST는 두 번 보내면 두 번 처리된다. 같은 요청을 다시 보내도 안전한지가 메서드를 가르는 기준이고, 상태 코드는 누가 고쳐야 하는지를 알려 준다. SQL은 TO_CHAR로 날짜를 글자로 바꿔 월별로 묶었다.</p>
   </article>
   <article class="card reveal">
+    <h3><a href="/blog/it-day12-tcp-connection-round-trunc/">IT 공부 Day 12: TCP 연결 재사용 · SQL 숫자 함수(ROUND, TRUNC)</a></h3>
+    <p class="meta">2026-12-15 · IT 공부</p>
+    <p>호출마다 새 TCP 연결을 열면 왕복 한 번(핸드셰이크)이 매번 더 든다. 요청 500개를 직접 보내 보니 새 연결은 연결도 500개였다. 재사용하다가 Nagle 때문에 요청당 44ms가 걸리는 일도 만났다. SQL은 ROUND와 TRUNC, 그리고 HAVING을 다시 틀렸다.</p>
+  </article>
+  <article class="card reveal">
+    <h3><a href="/blog/it-day11-btree-like/">IT 공부 Day 11: B-트리 인덱스와 LIKE &#39;%…&#39;</a></h3>
+    <p class="meta">2026-12-14 · IT 공부</p>
+    <p>인덱스가 있어도 LIKE &#39;%test.com&#39;은 처음부터 끝까지 다 읽는다. 100만 행에서 &#39;kim%&#39;은 5μs, &#39;%zzq@test.com&#39;은 13행만 나오는데도 48ms가 걸렸다. B-트리가 앞부분으로 길을 고르기 때문이다.</p>
+  </article>
+  <article class="card reveal">
+    <h3><a href="/blog/it-day10-hash-table/">IT 공부 Day 10: 해시 테이블과 바뀌는 키</a></h3>
+    <p class="meta">2026-12-13 · IT 공부</p>
+    <p>HashMap에 넣은 키 객체의 이메일을 바꾸면 같은 객체로 찾아도 null이 나온다. 항목은 그대로 남아 있는데, 찾으러 가는 칸이 달라졌기 때문이다. 자바로 직접 돌려 보니 내가 답에 쓴 &quot;다른 값이 나올 수도 있다&quot;까지 재현됐다.</p>
+  </article>
+  <article class="card reveal">
+    <h3><a href="/blog/it-day8-virtual-memory/">IT 공부 Day 8: 가상 메모리와 스왑</a></h3>
+    <p class="meta">2026-12-11 · IT 공부</p>
+    <p>프로그램이 보는 주소는 진짜 RAM 주소가 아니다. 200MB를 받아도 만지기 전에는 RAM을 쓰지 않았고, 처음 만질 때 4KB마다 폴트가 1번씩 났다. CPU는 놀고 스왑만 계속될 때 스레드를 늘리면 안 되는 이유도 정리했다.</p>
+  </article>
+  <article class="card reveal">
+    <h3><a href="/blog/it-day7-context-switching/">IT 공부 Day 7: 컨텍스트 스위칭</a></h3>
+    <p class="meta">2026-12-10 · IT 공부</p>
+    <p>코어가 4개인데 계산 스레드를 400개로 늘리면 왜 빨라지지 않을까. 동시에 계산하는 건 여전히 4개뿐이고, 늘어나는 건 스레드를 갈아 끼우는 횟수다. 2코어에서 2개·400개·4000개로 직접 재 봤다.</p>
+  </article>
+  <article class="card reveal">
     <h3><a href="/blog/db-race-condition-atomic-update/">동시성: 포인트 1000에 +500과 −300이 동시에 오면</a></h3>
     <p class="meta">2026-12-08 · IT 공부</p>
     <p>읽기→계산→저장을 락 없이 하면 최종 포인트는 1200, 1500, 700 중 하나가 된다. 가능한 순서 6가지를 SQLite로 전부 돌려 보고, UPDATE 한 문장으로 고쳤다.</p>
