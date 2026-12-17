@@ -32,6 +32,11 @@
     <p>POST는 두 번 보내면 두 번 처리된다. 같은 요청을 다시 보내도 안전한지가 메서드를 가르는 기준이고, 상태 코드는 누가 고쳐야 하는지를 알려 준다. SQL은 TO_CHAR로 날짜를 글자로 바꿔 월별로 묶었다.</p>
   </article>
   <article class="card reveal">
+    <h3><a href="/blog/it-day12-tcp-connection-round-trunc/">IT 공부 Day 12: TCP 연결 재사용 · SQL 숫자 함수(ROUND, TRUNC)</a></h3>
+    <p class="meta">2026-12-15 · IT 공부</p>
+    <p>호출마다 새 TCP 연결을 열면 왕복 한 번(핸드셰이크)이 매번 더 든다. 요청 500개를 직접 보내 보니 새 연결은 연결도 500개였다. 재사용하다가 Nagle 때문에 요청당 44ms가 걸리는 일도 만났다. SQL은 ROUND와 TRUNC, 그리고 HAVING을 다시 틀렸다.</p>
+  </article>
+  <article class="card reveal">
     <h3><a href="/blog/bimunhak-personal-identity/">비문학 풀기 (인문): 인격 동일성의 기준: 기억 이론에서 심리적 연속성까지, 그리고 분열의 난제</a></h3>
     <p class="meta">2026-12-14 · 비문학 풀기</p>
     <p>신체 기준, 로크의 기억 이론, 리드의 비판, 심리적 연속성 이론, 분열 사례를 다룬 인문 지문. 요약 정리도 함께 적었다. 5지선다 4문항, 나는 2/4. 〈보기〉 적용 3번과 추론 4번에서 틀렸다.</p>
@@ -42,6 +47,21 @@
     <p>배달앱 같은 중개 플랫폼의 수수료 수입을 계산하고, 수수료율 인상이 가게 몫에 주는 충격을 봤다. 계산 두 문제는 정답, 초기 전략 문제는 결론과 방법이 엇갈려 부분 정답.</p>
   </article>
   <article class="card reveal">
+    <h3><a href="/blog/it-day11-btree-like/">IT 공부 Day 11: B-트리 인덱스와 LIKE &#39;%…&#39;</a></h3>
+    <p class="meta">2026-12-14 · IT 공부</p>
+    <p>인덱스가 있어도 LIKE &#39;%test.com&#39;은 처음부터 끝까지 다 읽는다. 100만 행에서 &#39;kim%&#39;은 5μs, &#39;%zzq@test.com&#39;은 13행만 나오는데도 48ms가 걸렸다. B-트리가 앞부분으로 길을 고르기 때문이다.</p>
+  </article>
+  <article class="card reveal">
+    <h3><a href="/blog/it-day10-hash-table/">IT 공부 Day 10: 해시 테이블과 바뀌는 키</a></h3>
+    <p class="meta">2026-12-13 · IT 공부</p>
+    <p>HashMap에 넣은 키 객체의 이메일을 바꾸면 같은 객체로 찾아도 null이 나온다. 항목은 그대로 남아 있는데, 찾으러 가는 칸이 달라졌기 때문이다. 자바로 직접 돌려 보니 내가 답에 쓴 &quot;다른 값이 나올 수도 있다&quot;까지 재현됐다.</p>
+  </article>
+  <article class="card reveal">
+    <h3><a href="/blog/it-day8-virtual-memory/">IT 공부 Day 8: 가상 메모리와 스왑</a></h3>
+    <p class="meta">2026-12-11 · IT 공부</p>
+    <p>프로그램이 보는 주소는 진짜 RAM 주소가 아니다. 200MB를 받아도 만지기 전에는 RAM을 쓰지 않았고, 처음 만질 때 4KB마다 폴트가 1번씩 났다. CPU는 놀고 스왑만 계속될 때 스레드를 늘리면 안 되는 이유도 정리했다.</p>
+  </article>
+  <article class="card reveal">
     <h3><a href="/blog/bimunhak-hamming-distance/">비문학 풀기 (과학·기술): 오류 검출과 오류 정정, 해밍 거리로 본 부호의 능력</a></h3>
     <p class="meta">2026-12-10 · 비문학 풀기</p>
     <p>패리티 비트, 해밍 거리, 반복 부호, (7, 4) 해밍 부호를 다룬 과학·기술 지문. 난이도 상 두 번째 세트이고, 풀이 뒤에 내 말로 요약을 적었다. 5지선다 4문항, 나는 4/4. 처음으로 난이도 상에서 다 맞혔다.</p>
@@ -50,6 +70,11 @@
     <h3><a href="/blog/bm-03-subscription/">BM Day 3: 구독 모델, 이탈률과 요금 설계</a></h3>
     <p class="meta">2026-12-10 · 비즈니스 모델</p>
     <p>구독 모델을 월 반복 매출, 이탈률, 고객 생애 가치로 풀었다. 이탈률 계산은 맞았지만 자릿수를 틀렸고, 정기권 손해를 막는 설계는 맞았다. 캔버스 칸 이름이 빠졌다.</p>
+  </article>
+  <article class="card reveal">
+    <h3><a href="/blog/it-day7-context-switching/">IT 공부 Day 7: 컨텍스트 스위칭</a></h3>
+    <p class="meta">2026-12-10 · IT 공부</p>
+    <p>코어가 4개인데 계산 스레드를 400개로 늘리면 왜 빨라지지 않을까. 동시에 계산하는 건 여전히 4개뿐이고, 늘어나는 건 스레드를 갈아 끼우는 횟수다. 2코어에서 2개·400개·4000개로 직접 재 봤다.</p>
   </article>
   <article class="card reveal">
     <h3><a href="/blog/bimunhak-rules-vs-discretion/">비문학 풀기 (사회): 통화 정책의 재량과 준칙, 그리고 신뢰의 문제</a></h3>
