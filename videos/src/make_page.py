@@ -63,7 +63,7 @@ figcaption span,figcaption small{{color:var(--muted)}}
 </style>
 </head>
 <body>
-<header class="topnav"><nav><a href="/">포트폴리오</a><a href="/blog/">블로그</a></nav></header>
+<header class="topnav"><nav><a href="/">포트폴리오</a><a href="/blog/">블로그</a><a href="/videos/">영상</a></nav></header>
 <main>
 <h1>코드로 그린 영상</h1>
 <p>모든 장면과 소리를 코드로 만든 9:16 스타일 모음. "이런 소스가 있었지" 하고 다시 꺼내 보는 곳.</p>
