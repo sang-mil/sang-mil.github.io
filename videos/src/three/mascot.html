@@ -1,0 +1,50 @@
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js"}}</script><body><script type="module">
+import {THREE,setup,vinyl,mesh,ss,back,clamp} from './base.js';
+import {kong,tok,mong} from './chars.js';
+const {r,scene,cam,sun}=setup({bg:0xffe2b8,env:.6});
+const BG=[new THREE.Color(0xffe2b8),new THREE.Color(0xbfd6ee),new THREE.Color(0xfff0cc)];
+const floor=mesh(new THREE.CircleGeometry(40,64),new THREE.ShadowMaterial({opacity:.2}),[0,0,0],scene);floor.rotation.x=-Math.PI/2;floor.castShadow=false;
+const disc=mesh(new THREE.CylinderGeometry(4.3,4.5,.5,96),vinyl(0xf6b987,{clearcoat:.2}),[0,-.26,0],scene);
+const K=kong(),T=tok(),M=mong();scene.add(K.root,T.root,M.root);
+const rain=[...Array(46)].map((_,i)=>{const d=mesh(new THREE.SphereGeometry(.055,10,8),vinyl(0x6cc4f2),null,scene);d.scale.y=2;d.castShadow=false;return d});
+const conf=[...Array(90)].map((_,i)=>{const d=mesh(new THREE.BoxGeometry(.13,.07,.02),vinyl([0xff8fa3,0xffd166,0x6cc4f2,0x8ed081][i%4]),null,scene);d.castShadow=false;return d});
+const h=(i,k)=>{const x=Math.sin(i*127.1+k*311.7)*43758.5;return x-Math.floor(x)};
+const hop=(t,t0,dur,ht)=>{const u=(t-t0)/dur;return u>0&&u<1?4*u*(1-u)*ht:0};
+const land=(t,t1)=>{const d=t-t1;return d>0&&d<.45?.22*Math.sin(d*14)*Math.exp(-d*9)*1.6:0};
+const blinkAt=(t,list)=>list.reduce((a,b)=>Math.max(a,clamp(1-Math.abs(t-b)/.09)),0);
+window.renderAt=t=>{
+  // Kong drops in
+  const dropY=t<.9?6*(1-Math.pow(clamp(t/.9),2)):0;
+  const all=hop(t,10.0,.55,.9)+hop(t,10.75,.55,1.1);
+  const together=ss(8.6,9.8,t);
+  K.root.position.set(0,dropY+all+hop(t,3.0,.45,.4),0.5*together);
+  const happy=(t>7.0&&t<8.7)||(t>10&&t<11.4)||(t>13);
+  K.set({t,blink:blinkAt(t,[1.5,1.75,4.2,9.2,12.2]),joy:happy?1:0,mouth:(t>2&&t<3.6)||happy||(t>5&&t<6.5)?1:0,waveR:ss(1.9,2.2,t)*(1-ss(3.3,3.7,t))+ss(12,12.3,t),squash:land(t,.9)+land(t,3.45)+land(t,10.55)+land(t,11.3)+Math.sin(t*3)*.012});
+  K.root.rotation.y=Math.sin(t*.8)*.1;
+  // Tok bounces in from the left
+  const tx=-7+ss(3.6,5.2,t)*5.05 + together*.12;
+  T.root.visible=t>3.6;const th=t<5.2?Math.abs(Math.sin((t-3.6)/1.6*Math.PI*3))*.9:0;
+  T.root.position.set(tx,th+hop(t,10.08,.55,.8)+hop(t,10.83,.55,1.0),-.2+together*.3);T.root.rotation.y=.35-together*.15;T.root.scale.setScalar(.86);
+  T.set({t,blink:blinkAt(t,[5.9,9.5,12.6]),joy:happy&&t>9?1:0,mouth:t>5.2&&t<6.4?1:0,waveL:ss(5.3,5.6,t)*(1-ss(6.4,6.8,t))+ss(12.1,12.4,t),squash:land(t,5.2)+land(t,10.63)+land(t,11.38)+(t<5.2&&t>3.6?Math.max(0,.18-th):0)});
+  // Mong floats in, rains on Kong, then settles right
+  const over=ss(5.4,6.2,t),settle=ss(8.0,9.2,t);
+  M.root.visible=t>5.2;
+  const mx=(1-over)*6+over*0.15+settle*1.75, my=(3.5)*(1-settle)+settle*.55+(1-over)*.8;
+  M.root.position.set(mx,my+Math.sin(t*2.4)*.1+hop(t,10.16,.55,.8)+hop(t,10.91,.55,1.0),-.3+settle*.2);M.root.scale.setScalar(.84);M.root.rotation.y=-.35*settle;
+  M.set({t,blink:blinkAt(t,[6.1,9.0,12.9]),joy:(t>6.4&&t<8)||(happy&&t>9)?1:0,mouth:happy&&t>9?1:0,waveR:ss(12.2,12.5,t),squash:Math.sin(t*4)*.02});
+  rain.forEach((d,i)=>{const u=((t*1.7+h(i,1))%1);d.visible=t>6.4&&t<7.8;d.position.set(mx+(h(i,2)-.5)*1.6,my+.2-u*1.7,.1+(h(i,3)-.5)*.9)});
+  // sprout grows, then blooms
+  const grow=back((t-6.7)/.7);K.sprout.scale.setScalar(1+.35*grow);
+  K.flower.scale.setScalar(Math.max(.001,back((t-7.4)/.6)));K.flower.rotation.z=t*.5;
+  K.leaves[0].rotation.z=.35+Math.sin(t*3)*.1-all*.3;K.leaves[1].rotation.z=.35-Math.sin(t*3)*.1-all*.3;
+  conf.forEach((c,i)=>{const u=t-10.4-h(i,4)*.6;c.visible=u>0;c.position.set((h(i,1)-.5)*7+Math.sin(u*3+i)*.2,7.2-u*(1.4+h(i,2)),(h(i,3)-.5)*3);c.rotation.set(u*4+i,u*3,i)});
+  const sky=BG[0].clone().lerp(BG[1],ss(5.4,6.2,t)*(1-ss(7.4,8.2,t))).lerp(BG[2],ss(9,10,t));scene.background=sky;
+  // camera
+  const wide=ss(3.5,4.6,t),wider=ss(8.6,9.8,t);
+  const dist=10.5+wide*8.8+wider*2.2, ty=1.55+wide*.6-wider*.15+.75*ss(5.6,6.4,t)*(1-ss(8.4,9.2,t));
+  const az=Math.sin(t*.35)*.12;
+  cam.position.set(Math.sin(az)*dist,ty+1.4,Math.cos(az)*dist);cam.lookAt(0,ty,0);
+  r.render(scene,cam);return r.domElement.toDataURL('image/jpeg',.92);
+};
+window.ready=true;
+</script>

@@ -1,0 +1,25 @@
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js"}}</script><body><script type="module">
+import {THREE,setup,mesh} from './base.js';
+import {kong,tok,mong} from './chars.js';
+const {r,scene,cam}=setup({bg:0xfff6e6,env:.6,fov:24});
+r.setSize(1602,1800,false);
+const floor=mesh(new THREE.PlaneGeometry(80,80),new THREE.ShadowMaterial({opacity:.16}),[0,0,0],scene);floor.rotation.x=-Math.PI/2;floor.castShadow=false;
+const all=[kong(),tok(),mong()];all.forEach(c=>scene.add(c.root));
+window.renderAt=()=>{
+  r.setScissorTest(true);
+  const rows=[[{ry:0},{ry:-.7},{ry:-Math.PI/2},{ry:Math.PI}],[{ry:0},{ry:0,joy:1,mouth:1},{ry:0,blink:1},{ry:-.25,wave:1,mouth:1}]];
+  // one row per character: front, 3/4, side, back, smile, wink, hello
+  const cols=[{ry:0},{ry:-.7},{ry:-1.5708},{ry:3.1416},{ry:0,joy:1,mouth:1},{ry:-.3,waveR:1,mouth:1}];
+  all.forEach((c,row)=>cols.forEach((v,i)=>{
+    all.forEach(o=>o.root.visible=o===c);
+    c.root.rotation.y=v.ry;c.set({t:.14,joy:v.joy||0,mouth:v.mouth||0,waveR:v.waveR||0});
+    const col=i%3, line=Math.floor(i/3);
+    const w=534,h=300, y=1800-(row*2+line+1)*h;
+    r.setViewport(col*w,y,w,h);r.setScissor(col*w,y,w,h);
+    cam.aspect=w/h;cam.updateProjectionMatrix();cam.position.set(0,2.1,7.9);cam.lookAt(0,1.45,0);
+    r.render(scene,cam);
+  }));
+  return r.domElement.toDataURL('image/png');
+};
+window.ready=true;
+</script>

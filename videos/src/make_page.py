@@ -1,0 +1,92 @@
+#!/usr/bin/env python3
+"""videos/index.html 을 만든다. 영상을 추가하면 ITEMS 에 한 줄 넣고 다시 실행."""
+import os, html
+G = {'hand': '손그림·회화', 'three': '3D', 'info': '설명·그래픽', 'retro': '레트로·아트'}
+# (파일이름, 제목, 분류, 한 줄 설명, 도구, 소스)
+ITEMS = [
+ ('01-watercolor', '수채화 호수', 'hand', '번지는 물감, 종이 질감, 물 위 반영', 'Python', '2d/watercolor.py'),
+ ('02-painting', '움직이는 회화 밤마을', 'hand', '붓 자국이 흐르는 유화풍 밤 풍경', 'Python', '2d/painting.py'),
+ ('03-sketch', '스케치 골목', 'hand', '선이 스스로 그려진 뒤 색이 켜짐', 'Python', '2d/sketch.py'),
+ ('04-shapes', '손그림 앱 만들기', 'hand', '손으로 그린 도형으로 설명하기', 'Python', '2d/shapes.py'),
+ ('05-pixel', '픽셀아트', 'retro', '낮은 해상도 도트 장면', 'Python', '2d/pixel.py'),
+ ('06-glass', '스테인드글라스', 'retro', '납선 유리 조각과 빛', 'Python', '2d/glass.py'),
+ ('07-ink', '수묵', 'hand', '먹 번짐과 여백, 낙관', 'Python', '2d/ink.py'),
+ ('08-lowpoly', '로우폴리 섬', 'three', '면이 보이는 낮은 다각형 3D (자체 투영)', 'Python', '2d/lowpoly.py'),
+ ('09-shadow', '그림자극', 'retro', '빛 앞의 검은 실루엣', 'Python', '2d/shadow.py'),
+ ('10-mascot', '캐릭터 IP 콩톡몽', 'three', '씨앗·물방울·구름 캐릭터의 만남', 'Three.js', 'three/mascot.html'),
+ ('11-voxel', '복셀 섬', 'three', '정육면체가 떨어져 쌓이는 섬', 'Three.js', 'three/world.js'),
+ ('12-brick', '블록 장난감 등대', 'three', '조립 블록이 한 조각씩 올라감', 'Three.js', 'three/world.js'),
+ ('13-clay', '클레이 꽃', 'three', '점토 질감의 꽃이 자람', 'Three.js', 'three/world.js'),
+ ('14-popup', '종이 팝업북', 'three', '책이 펼쳐지며 마을이 서고 밤이 옴', 'Three.js', 'three/world.js'),
+ ('15-infographic', '플랫 인포그래픽', 'info', '물의 순환을 4단계로', 'Python', '2d/g2d.py'),
+ ('16-map', '지도 여정', 'info', '가상의 섬 위를 따라가는 경로', 'Python', '2d/g2d.py'),
+ ('17-collage', '종이 콜라주', 'info', '찢은 종이가 붙으며 장면 완성', 'Python', '2d/g2d.py'),
+ ('18-maths', '수학 애니메이션', 'info', '원(푸리에)으로 하트 그리기', 'Python', '2d/g2d.py'),
+ ('19-minimal', '흑백 미니멀', 'info', '선과 점만으로 한 문장 전하기', 'Python', '2d/g2d.py'),
+ ('20-synthwave', '신스웨이브 VHS', 'retro', '네온 격자, 줄무늬 해, 테이프 노이즈', 'Python', '2d/g2d.py'),
+ ('21-ukiyoe', '우키요에풍 물결', 'retro', '겹물결 무늬와 먼 산', 'Python', '2d/g2d.py'),
+ ('22-psychedelic', '60년대 사이키델릭', 'retro', '일렁이는 색띠 포스터', 'Python', '2d/g2d.py'),
+ ('23-rubberhose', '러버호스 주전자', 'retro', '1930년대풍 고무관 팔다리 캐릭터', 'Python', '2d/g2d.py'),
+]
+SRC = 'https://github.com/sang-mil/sang-mil.github.io/blob/main/videos/src/'
+e = html.escape
+cards = []
+for slug, title, group, desc, tool, src in ITEMS:
+    cards.append(f'''  <figure data-g="{group}">
+    <video controls playsinline preload="none" poster="media/{slug}.jpg" src="media/{slug}.mp4" aria-label="{e(title)}"></video>
+    <figcaption><b>{slug[:2]} {e(title)}</b><span>{e(desc)}</span>
+    <small>{e(tool)} · <a href="{SRC}{src}" target="_blank" rel="noopener noreferrer">코드</a></small></figcaption>
+  </figure>''')
+buttons = '<button type="button" data-f="all" aria-pressed="true">전체 %d</button>' % len(ITEMS)
+buttons += ''.join(f'<button type="button" data-f="{k}" aria-pressed="false">{v} {sum(i[2]==k for i in ITEMS)}</button>' for k, v in G.items())
+page = f'''<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>코드로 그린 영상 | 조상혁</title>
+<meta name="description" content="모든 장면과 소리를 코드로 만든 세로 영상 스타일 {len(ITEMS)}가지">
+<link rel="stylesheet" href="/style.css">
+<style>
+main,footer{{max-width:960px}}
+.filters{{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}}
+.filters button{{font:inherit;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--fg);cursor:pointer}}
+.filters button[aria-pressed=true]{{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}}
+.grid{{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}}
+@media(min-width:720px){{.grid{{grid-template-columns:repeat(4,minmax(0,1fr))}}}}
+figure{{margin:0}} figure[hidden]{{display:none}}
+video{{width:100%;aspect-ratio:9/16;display:block;border-radius:8px;background:#000}}
+figcaption{{font-size:.85rem;line-height:1.5;margin-top:6px}}
+figcaption b,figcaption span,figcaption small{{display:block}}
+figcaption span,figcaption small{{color:var(--muted)}}
+.sheet{{width:100%;max-width:560px;border-radius:8px}}
+</style>
+</head>
+<body>
+<header class="topnav"><nav><a href="/">포트폴리오</a><a href="/blog/">블로그</a></nav></header>
+<main>
+<h1>코드로 그린 영상</h1>
+<p>모든 장면과 소리를 코드로 만든 9:16 스타일 모음. "이런 소스가 있었지" 하고 다시 꺼내 보는 곳.</p>
+<div class="filters" role="group" aria-label="분류">{buttons}</div>
+<div class="grid">
+{chr(10).join(cards)}
+</div>
+<section>
+<h2>콩톡몽 캐릭터 시트</h2>
+<p>씨앗 콩이 · 물방울 톡이 · 구름 몽이 (<a href="{SRC}three/chars.js">chars.js</a>)</p>
+<img class="sheet" src="media/character-sheet.jpg" alt="콩톡몽 세 캐릭터의 정면, 측면, 뒷면과 표정" loading="lazy">
+</section>
+</main>
+<footer><p>© 조상혁</p></footer>
+<script>
+const figs=[...document.querySelectorAll('figure')], btns=[...document.querySelectorAll('.filters button')];
+btns.forEach(b=>b.onclick=()=>{{btns.forEach(x=>x.setAttribute('aria-pressed',x===b));
+  figs.forEach(f=>{{f.hidden=b.dataset.f!=='all'&&f.dataset.g!==b.dataset.f; if(f.hidden) f.querySelector('video').pause()}})}});
+document.addEventListener('play',ev=>figs.forEach(f=>{{const v=f.querySelector('video'); if(v!==ev.target) v.pause()}}),true);
+</script>
+</body>
+</html>
+'''
+out = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'index.html')
+open(out, 'w', encoding='utf-8').write(page)
+print(len(ITEMS), 'items')

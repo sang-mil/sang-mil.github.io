@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>코드로 그린 영상 | 조상혁</title>
+<meta name="description" content="모든 장면과 소리를 코드로 만든 세로 영상 스타일 23가지">
+<link rel="stylesheet" href="/style.css">
+<style>
+main,footer{max-width:960px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.filters button{font:inherit;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--fg);cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}
+@media(min-width:720px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+figure{margin:0} figure[hidden]{display:none}
+video{width:100%;aspect-ratio:9/16;display:block;border-radius:8px;background:#000}
+figcaption{font-size:.85rem;line-height:1.5;margin-top:6px}
+figcaption b,figcaption span,figcaption small{display:block}
+figcaption span,figcaption small{color:var(--muted)}
+.sheet{width:100%;max-width:560px;border-radius:8px}
+</style>
+</head>
+<body>
+<header class="topnav"><nav><a href="/">포트폴리오</a><a href="/blog/">블로그</a></nav></header>
+<main>
+<h1>코드로 그린 영상</h1>
+<p>모든 장면과 소리를 코드로 만든 9:16 스타일 모음. "이런 소스가 있었지" 하고 다시 꺼내 보는 곳.</p>
+<div class="filters" role="group" aria-label="분류"><button type="button" data-f="all" aria-pressed="true">전체 23</button><button type="button" data-f="hand" aria-pressed="false">손그림·회화 5</button><button type="button" data-f="three" aria-pressed="false">3D 6</button><button type="button" data-f="info" aria-pressed="false">설명·그래픽 5</button><button type="button" data-f="retro" aria-pressed="false">레트로·아트 7</button></div>
+<div class="grid">
+  <figure data-g="hand">
+    <video controls playsinline preload="none" poster="media/01-watercolor.jpg" src="media/01-watercolor.mp4" aria-label="수채화 호수"></video>
+    <figcaption><b>01 수채화 호수</b><span>번지는 물감, 종이 질감, 물 위 반영</span>
+    <small>Python · <a href="https://github.com/sang-mil/sang-mil.github.io/blob/main/videos/src/2d/watercolor.py" target="_blank" rel="noopener noreferrer">코드</a></small></figcaption>
+  </figure>
+  <figure data-g="hand">
+    <video controls playsinline preload="none" poster="media/02-painting.jpg" src="media/02-painting.mp4" aria-label="움직이는 회화 밤마을"></video>
+    <figcaption><b>02 움직이는 회화 밤마을</b><span>붓 자국이 흐르는 유화풍 밤 풍경</span>
+    <small>Python · <a href="https://github.com/sang-mil/sang-mil.github.io/blob/main/videos/src/2d/painting.py" target="_blank" rel="noopener noreferrer">코드</a></small></figcaption>
+  </figure>
+  <figure data-g="hand">
+    <video controls playsinline preload="none" poster="media/03-sketch.jpg" src="media/03-sketch.mp4" aria-label="스케치 골목"></video>
+    <figcaption><b>03 스케치 골목</b><span>선이 스스로 그려진 뒤 색이 켜짐</span>
+    <small>Python · <a href="https://github.com/sang-mil/sang-mil.github.io/blob/main/videos/src/2d/sketch.py" target="_blank" rel="noopener noreferrer">코드</a></small></figcaption>
+  </figure>
+  <figure data-g="hand">
+    <video controls playsinline preload="none" poster="media/04-shapes.jpg" src="media/04-shapes.mp4" aria-label="손그림 앱 만들기"></video>
+    <figcaption><b>04 손그림 앱 만들기</b><span>손으로 그린 도형으로 설명하기</span>
+    <small>Python · <a href="https://github.com/sang-mil/sang-mil.github.io/blob/main/videos/src/2d/shapes.py" target="_blank" rel="noopener noreferrer">코드</a></small></figcaption>
+  </figure>
+  <figure data-g="retro">
+    <video controls playsinline preload="none" poster="media/05-pixel.jpg" src="media/05-pixel.mp4" aria-label="픽셀아트"></video>
+    <figcaption><b>05 픽셀아트</b><span>낮은 해상도 도트 장면</span>
+    <small>Python · <a href="https://github.com/sang-mil/sang-mil.github.io/blob/main/videos/src/2d/pixel.py" target="_blank" rel="noopener noreferrer">코드</a></small></figcaption>
+  </figure>
+  <figure data-g="retro">
+    <video controls playsinline preload="none" poster="media/06-glass.jpg" src="media/06-glass.mp4" aria-label="스테인드글라스"></video>
+    <figcaption><b>06 스테인드글라스</b><span>납선 유리 조각과 빛</span>
+    <small>Python · <a href="https://github.com/sang-mil/sang-mil.github.io/blob/main/videos/src/2d/glass.py" target="_blank" rel="noopener noreferrer">코드</a></small></figcaption>
+  </figure>
+  <figure data-g="hand">
+    <video controls playsinline preload="none" poster="media/07-ink.jpg" src="media/07-ink.mp4" aria-label="수묵"></video>
+    <figcaption><b>07 수묵</b><span>먹 번짐과 여백, 낙관</span>
+    <small>Python · <a href="https://github.com/sang-mil/sang-mil.github.io/blob/main/videos/src/2d/ink.py" target="_blank" rel="noopener noreferrer">코드</a></small></figcaption>
+  </figure>
+  <figure data-g="three">
+    <video controls playsinline preload="none" poster="media/08-lowpoly.jpg" src="media/08-lowpoly.mp4" aria-label="로우폴리 섬"></video>
+    <figcaption><b>08 로우폴리 섬</b><span>면이 보이는 낮은 다각형 3D (자체 투영)</span>
+    <small>Python · <a href="https://github.com/sang-mil/sang-mil.github.io/blob/main/videos/src/2d/lowpoly.py" target="_blank" rel="noopener noreferrer">코드</a></small></figcaption>
+  </figure>
+  <figure data-g="retro">
+    <video controls playsinline preload="none" poster="media/09-shadow.jpg" src="media/09-shadow.mp4" aria-label="그림자극"></video>
+    <figcaption><b>09 그림자극</b><span>빛 앞의 검은 실루엣</span>
+    <small>Python · <a href="https://github.com/sang-mil/sang-mil.github.io/blob/main/videos/src/2d/shadow.py" target="_blank" rel="noopener noreferrer">코드</a></small></figcaption>
+  </figure>
+  <figure data-g="three">
+    <video controls playsinline preload="none" poster="media/10-mascot.jpg" src="media/10-mascot.mp4" aria-label="캐릭터 IP 콩톡몽"></video>
+    <figcaption><b>10 캐릭터 IP 콩톡몽</b><span>씨앗·물방울·구름 캐릭터의 만남</span>
+    <small>Three.js · <a href="https://github.com/sang-mil/sang-mil.github.io/blob/main/videos/src/three/mascot.html" target="_blank" rel="noopener noreferrer">코드</a></small></figcaption>
+  </figure>
+  <figure data-g="three">
+    <video controls playsinline preload="none" poster="media/11-voxel.jpg" src="media/11-voxel.mp4" aria-label="복셀 섬"></video>
+    <figcaption><b>11 복셀 섬</b><span>정육면체가 떨어져 쌓이는 섬</span>
+    <small>Three.js · <a href="https://github.com/sang-mil/sang-mil.github.io/blob/main/videos/src/three/world.js" target="_blank" rel="noopener noreferrer">코드</a></small></figcaption>
+  </figure>
+  <figure data-g="three">
+    <video controls playsinline preload="none" poster="media/12-brick.jpg" src="media/12-brick.mp4" aria-label="블록 장난감 등대"></video>
+    <figcaption><b>12 블록 장난감 등대</b><span>조립 블록이 한 조각씩 올라감</span>
+    <small>Three.js · <a href="https://github.com/sang-mil/sang-mil.github.io/blob/main/videos/src/three/world.js" target="_blank" rel="noopener noreferrer">코드</a></small></figcaption>
+  </figure>
+  <figure data-g="three">
+    <video controls playsinline preload="none" poster="media/13-clay.jpg" src="media/13-clay.mp4" aria-label="클레이 꽃"></video>
+    <figcaption><b>13 클레이 꽃</b><span>점토 질감의 꽃이 자람</span>
+    <small>Three.js · <a href="https://github.com/sang-mil/sang-mil.github.io/blob/main/videos/src/three/world.js" target="_blank" rel="noopener noreferrer">코드</a></small></figcaption>
+  </figure>
+  <figure data-g="three">
+    <video controls playsinline preload="none" poster="media/14-popup.jpg" src="media/14-popup.mp4" aria-label="종이 팝업북"></video>
+    <figcaption><b>14 종이 팝업북</b><span>책이 펼쳐지며 마을이 서고 밤이 옴</span>
+    <small>Three.js · <a href="https://github.com/sang-mil/sang-mil.github.io/blob/main/videos/src/three/world.js" target="_blank" rel="noopener noreferrer">코드</a></small></figcaption>
+  </figure>
+  <figure data-g="info">
+    <video controls playsinline preload="none" poster="media/15-infographic.jpg" src="media/15-infographic.mp4" aria-label="플랫 인포그래픽"></video>
+    <figcaption><b>15 플랫 인포그래픽</b><span>물의 순환을 4단계로</span>
+    <small>Python · <a href="https://github.com/sang-mil/sang-mil.github.io/blob/main/videos/src/2d/g2d.py" target="_blank" rel="noopener noreferrer">코드</a></small></figcaption>
+  </figure>
+  <figure data-g="info">
+    <video controls playsinline preload="none" poster="media/16-map.jpg" src="media/16-map.mp4" aria-label="지도 여정"></video>
+    <figcaption><b>16 지도 여정</b><span>가상의 섬 위를 따라가는 경로</span>
+    <small>Python · <a href="https://github.com/sang-mil/sang-mil.github.io/blob/main/videos/src/2d/g2d.py" target="_blank" rel="noopener noreferrer">코드</a></small></figcaption>
+  </figure>
+  <figure data-g="info">
+    <video controls playsinline preload="none" poster="media/17-collage.jpg" src="media/17-collage.mp4" aria-label="종이 콜라주"></video>
+    <figcaption><b>17 종이 콜라주</b><span>찢은 종이가 붙으며 장면 완성</span>
+    <small>Python · <a href="https://github.com/sang-mil/sang-mil.github.io/blob/main/videos/src/2d/g2d.py" target="_blank" rel="noopener noreferrer">코드</a></small></figcaption>
+  </figure>
+  <figure data-g="info">
+    <video controls playsinline preload="none" poster="media/18-maths.jpg" src="media/18-maths.mp4" aria-label="수학 애니메이션"></video>
+    <figcaption><b>18 수학 애니메이션</b><span>원(푸리에)으로 하트 그리기</span>
+    <small>Python · <a href="https://github.com/sang-mil/sang-mil.github.io/blob/main/videos/src/2d/g2d.py" target="_blank" rel="noopener noreferrer">코드</a></small></figcaption>
+  </figure>
+  <figure data-g="info">
+    <video controls playsinline preload="none" poster="media/19-minimal.jpg" src="media/19-minimal.mp4" aria-label="흑백 미니멀"></video>
+    <figcaption><b>19 흑백 미니멀</b><span>선과 점만으로 한 문장 전하기</span>
+    <small>Python · <a href="https://github.com/sang-mil/sang-mil.github.io/blob/main/videos/src/2d/g2d.py" target="_blank" rel="noopener noreferrer">코드</a></small></figcaption>
+  </figure>
+  <figure data-g="retro">
+    <video controls playsinline preload="none" poster="media/20-synthwave.jpg" src="media/20-synthwave.mp4" aria-label="신스웨이브 VHS"></video>
+    <figcaption><b>20 신스웨이브 VHS</b><span>네온 격자, 줄무늬 해, 테이프 노이즈</span>
+    <small>Python · <a href="https://github.com/sang-mil/sang-mil.github.io/blob/main/videos/src/2d/g2d.py" target="_blank" rel="noopener noreferrer">코드</a></small></figcaption>
+  </figure>
+  <figure data-g="retro">
+    <video controls playsinline preload="none" poster="media/21-ukiyoe.jpg" src="media/21-ukiyoe.mp4" aria-label="우키요에풍 물결"></video>
+    <figcaption><b>21 우키요에풍 물결</b><span>겹물결 무늬와 먼 산</span>
+    <small>Python · <a href="https://github.com/sang-mil/sang-mil.github.io/blob/main/videos/src/2d/g2d.py" target="_blank" rel="noopener noreferrer">코드</a></small></figcaption>
+  </figure>
+  <figure data-g="retro">
+    <video controls playsinline preload="none" poster="media/22-psychedelic.jpg" src="media/22-psychedelic.mp4" aria-label="60년대 사이키델릭"></video>
+    <figcaption><b>22 60년대 사이키델릭</b><span>일렁이는 색띠 포스터</span>
+    <small>Python · <a href="https://github.com/sang-mil/sang-mil.github.io/blob/main/videos/src/2d/g2d.py" target="_blank" rel="noopener noreferrer">코드</a></small></figcaption>
+  </figure>
+  <figure data-g="retro">
+    <video controls playsinline preload="none" poster="media/23-rubberhose.jpg" src="media/23-rubberhose.mp4" aria-label="러버호스 주전자"></video>
+    <figcaption><b>23 러버호스 주전자</b><span>1930년대풍 고무관 팔다리 캐릭터</span>
+    <small>Python · <a href="https://github.com/sang-mil/sang-mil.github.io/blob/main/videos/src/2d/g2d.py" target="_blank" rel="noopener noreferrer">코드</a></small></figcaption>
+  </figure>
+</div>
+<section>
+<h2>콩톡몽 캐릭터 시트</h2>
+<p>씨앗 콩이 · 물방울 톡이 · 구름 몽이 (<a href="https://github.com/sang-mil/sang-mil.github.io/blob/main/videos/src/three/chars.js">chars.js</a>)</p>
+<img class="sheet" src="media/character-sheet.jpg" alt="콩톡몽 세 캐릭터의 정면, 측면, 뒷면과 표정" loading="lazy">
+</section>
+</main>
+<footer><p>© 조상혁</p></footer>
+<script>
+const figs=[...document.querySelectorAll('figure')], btns=[...document.querySelectorAll('.filters button')];
+btns.forEach(b=>b.onclick=()=>{btns.forEach(x=>x.setAttribute('aria-pressed',x===b));
+  figs.forEach(f=>{f.hidden=b.dataset.f!=='all'&&f.dataset.g!==b.dataset.f; if(f.hidden) f.querySelector('video').pause()})});
+document.addEventListener('play',ev=>figs.forEach(f=>{const v=f.querySelector('video'); if(v!==ev.target) v.pause()}),true);
+</script>
+</body>
+</html>

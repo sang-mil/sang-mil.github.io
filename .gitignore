@@ -1,2 +1,5 @@
 .superpowers/
 node_modules/
+videos/src/**/fonts/
+videos/src/**/out/
+__pycache__/
