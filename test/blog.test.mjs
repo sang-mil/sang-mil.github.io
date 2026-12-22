@@ -87,3 +87,41 @@ test('renderPost shows a link to its category', () => {
 test('비즈니스 모델 category exists with slug bm', () => {
   assert.ok(CATEGORIES.some((c) => c.name === '비즈니스 모델' && c.slug === 'bm'));
 });
+
+const tocSample = `---
+title: 묶음 글
+date: 2026-12-21
+toc: true
+---
+## Day 14 **HTTPS**
+본문
+### 확인 문제
+답
+## Day 15 쿠키
+본문
+`;
+
+test('toc: true gives h2/h3 ids and a toc list', () => {
+  const p = parsePost('2026-12-21-bundle.md', tocSample);
+  assert.deepEqual(p.toc.map((t) => [t.depth, t.id, t.text]), [
+    [2, 'sec-1', 'Day 14 HTTPS'],
+    [3, 'sec-2', '확인 문제'],
+    [2, 'sec-3', 'Day 15 쿠키'],
+  ]);
+  assert.ok(p.html.includes('<h2 id="sec-1">Day 14 <strong>HTTPS</strong></h2>'));
+  assert.ok(p.html.includes('<h3 id="sec-2">확인 문제</h3>'));
+});
+
+test('renderPost shows toc nav with jump links and a back-to-toc button', () => {
+  const html = renderPost(parsePost('2026-12-21-bundle.md', tocSample));
+  assert.ok(html.includes('<nav class="toc" id="toc" aria-label="목차">'));
+  assert.ok(html.includes('<a href="#sec-1">Day 14 HTTPS</a>'));
+  assert.ok(html.includes('<a class="toc-top" href="#toc"'));
+  assert.ok(!html.includes('<a href="#sec-2">'), 'h3 stays out of the toc list');
+});
+
+test('posts without toc keep plain headings and no toc nav', () => {
+  const p = parsePost('2026-11-28-hello-world.md', sample);
+  assert.equal(p.toc, null);
+  assert.ok(!renderPost(p).includes('class="toc"'));
+});

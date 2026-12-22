@@ -1,4 +1,4 @@
-import { marked } from 'marked';
+import { marked, Marked } from 'marked';
 import { escapeHtml as e } from './render.mjs';
 
 // 새 카테고리는 여기에 추가한다. 글에 category가 없으면 첫 번째 카테고리가 된다.
@@ -19,6 +19,24 @@ export function renderCategoryNav(current) {
   ].join('')}</nav>`;
 }
 
+// toc: true 인 글은 h2·h3에 id(sec-1, sec-2 …)를 붙이고 목차 목록을 만든다.
+function parseWithToc(md) {
+  const toc = [];
+  const md2 = new Marked({
+    renderer: {
+      heading({ tokens, depth }) {
+        const inner = this.parser.parseInline(tokens);
+        if (depth !== 2 && depth !== 3) return `<h${depth}>${inner}</h${depth}>\n`;
+        const id = `sec-${toc.length + 1}`;
+        const text = inner.replace(/<[^>]*>/g, '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").trim();
+        toc.push({ depth, id, text });
+        return `<h${depth} id="${id}">${inner}</h${depth}>\n`;
+      },
+    },
+  });
+  return { html: md2.parse(md), toc };
+}
+
 export function parsePost(filename, text) {
   const m = text.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/);
   const meta = {};
@@ -35,13 +53,16 @@ export function parsePost(filename, text) {
   const category = meta.category || CATEGORIES[0].name;
   if (!categoryOf(category)) throw new Error(`unknown category "${category}": ${filename}`);
   const date = meta.date || (base.match(/^\d{4}-\d{2}-\d{2}/) || [''])[0];
+  const body = m ? m[2] : text;
+  const withToc = meta.toc === 'true' ? parseWithToc(body) : null;
   return {
     slug,
     title: meta.title,
     date,
     category,
     summary: meta.summary || '',
-    html: marked.parse(m ? m[2] : text),
+    html: withToc ? withToc.html : marked.parse(body),
+    toc: withToc ? withToc.toc : null,
   };
 }
 
@@ -76,6 +97,17 @@ export function renderPost(post) {
       ? ` · <a href="/blog/category/${categoryOf(post.category).slug}/">${e(post.category)}</a>`
       : ''
   }</p>
+  ${post.toc && post.toc.length ? renderToc(post.toc) : ''}
   <div class="post-body">${post.html}</div>
 </section>`;
+}
+
+function renderToc(toc) {
+  // 목차에는 큰 제목(h2)만 싣는다. h3도 id가 있어 주소로 바로 갈 수 있다.
+  const items = toc
+    .filter((t) => t.depth === 2)
+    .map((t) => `<li class="toc-d${t.depth}"><a href="#${e(t.id)}">${e(t.text)}</a></li>`)
+    .join('');
+  return `<nav class="toc" id="toc" aria-label="목차"><p class="toc-title">목차</p><ol>${items}</ol></nav>
+  <a class="toc-top" href="#toc" aria-label="목차로 이동">↑ 목차</a>`;
 }
