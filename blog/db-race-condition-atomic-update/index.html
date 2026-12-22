@@ -22,6 +22,7 @@
   <p><a href="/blog/">← 블로그</a></p>
   <h1 class="page-title">동시성: 포인트 1000에 +500과 −300이 동시에 오면</h1>
   <p class="meta">2026-12-08 · <a href="/blog/category/it/">IT 공부</a></p>
+  
   <div class="post-body"><h2>들어가며</h2>
 <p>IT 개념 Day 5(12월 8일) 정리다. <a href="/blog/os-process-thread/">프로세스와 스레드 글</a>에서는 한 프로그램 안의 스레드들이 <code>count += 1</code>을 동시에 하다 값을 잃는 걸 봤다. 이번에는 같은 일이 <strong>DB의 값</strong>에서 일어나는 경우다. 서버가 여러 대여도 DB는 하나라서, 실제 서비스에서는 이쪽이 더 흔하다.</p>
 <ul>
