@@ -1,1 +1,306 @@
-<!-- init -->
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>웹 UI 분해 &amp; 클린룸 역설계: napnap.co.kr 스크롤·아키텍처·모듈 정리 | 조상혁</title>
+<meta name="description" content="napnap.co.kr 메인 페이지의 이중 스크롤 셸, 360px zoom 스케일링, 2,110px 스크롤 핀 수학 곡선, 헤더·CTA 상태 머신을 분해하고 클린룸 데모로 재구현하며 배운 점, 레퍼런스, 핵심 스킬, 실무 추천 모듈을 정리했다.">
+<meta property="og:title" content="웹 UI 분해 &amp; 클린룸 역설계: napnap.co.kr 스크롤·아키텍처·모듈 정리 | 조상혁">
+<meta property="og:description" content="napnap.co.kr 메인 페이지의 이중 스크롤 셸, 360px zoom 스케일링, 2,110px 스크롤 핀 수학 곡선, 헤더·CTA 상태 머신을 분해하고 클린룸 데모로 재구현하며 배운 점, 레퍼런스, 핵심 스킬, 실무 추천 모듈을 정리했다.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="/style.css">
+<script>document.documentElement.classList.add('js')</script>
+<script src="/enhance.js" defer></script>
+</head>
+<body>
+<div class="progress" aria-hidden="true"></div>
+<header class="topnav">
+  <nav><a href="/">포트폴리오</a><a href="/blog/">블로그</a></nav>
+</header>
+<main>
+<section id="post">
+  <p><a href="/blog/">← 블로그</a></p>
+  <h1 class="page-title">웹 UI 분해 &amp; 클린룸 역설계: napnap.co.kr 스크롤·아키텍처·모듈 정리</h1>
+  <p class="meta">2026-12-21 · <a href="/blog/category/it/">IT 공부</a></p>
+  
+  <div class="post-body"><h2>들어가며</h2>
+<p>공개된 웹페이지 <code>napnap.co.kr</code>의 인터랙션과 레이아웃 완성도가 높아서, 실제 DOM·CSS 수치를 분해하고 클린룸(Clean-room) 방식으로 재구현해 보며 학습 기록을 남겼다. 저작권·상표권 침해 없이 구조와 물리 원리만 배우기 위해 가상 브랜드(<code>zzz zzz</code>), 자체 CSS/SVG, 오픈 폰트(<code>Pretendard</code>)로 데모를 새로 작성했다.</p>
+<ul>
+<li><strong>분석 대상</strong>: <code>napnap.co.kr</code> 메인 페이지 (<code>1440×900</code> 데스크톱 / <code>390×844</code> 모바일 실측)</li>
+<li><strong>학습 원칙</strong>: 최소한의 일반 브라우저 탐색만 수행하고, 원본 코드·이미지·폰트·브랜드 카피는 복제하지 않았다.</li>
+<li><strong>데모 결과물</strong>: Zero-dependency Vanilla HTML/CSS/JS 클린룸 데모 (<code>zzz zzz</code>, 11구간 데이터 환급 슬라이더 포함)</li>
+<li><strong>재사용 스킬화</strong>: 같은 5단계 절차(탐색 → 정밀 DOM/CSS 텔레메트리 → 클린룸 구현 → 브라우저 QA → 블로그 정리)를 글로벌 스킬(<code>web-ui-teardown</code>)로 저장했다.</li>
+</ul>
+<hr>
+<h2>무엇을 사용했는가 — 원본 사이트(napnap.co.kr) 정밀 분해</h2>
+<p>겉으로 보면 화려한 풀스크린 애니메이션 사이트 같지만, 실제 DOM과 CSS를 뜯어보면 계산된 미니멀리즘과 몇 가지 실무 레이아웃 트릭으로 완성도를 끌어올린 구조다.</p>
+<h3>1. <code>window</code>가 아닌 우측 <code>&lt;main&gt;</code> 독립 스크롤 셸 (Desktop Split Shell)</h3>
+<p>가장 먼저 눈에 띈 구조는 **PC 화면에서 <code>window.scrollY</code>가 항상 <code>0</code>**이라는 점이다.</p>
+<ul>
+<li><strong>루트 셸</strong>: <code>body &gt; div.fixed.inset-0.overflow-hidden</code>으로 뷰포트 전체(<code>100vw × 100svh</code>)를 고정한다.</li>
+<li><strong>PC 스플릿 레이아웃 (<code>&gt;= 1200px</code>)</strong>:<ul>
+<li>좌측 <code>&lt;aside&gt;</code>는 <code>position: sticky; top: 0; height: 100svh</code>로 고정되어 브랜드 슬로건, 스토어 배지, QR 카드를 노출한다.</li>
+<li>좌우 프레임 간격은 CSS 변수로 동적 계산한다.<pre><code class="language-css">--pc-frame-gap: min(180px, calc((100vw - 1120px) / 3));
+/* 컨테이너 max-width: calc(1120px + var(--pc-frame-gap)) */
+</code></pre>
+</li>
+<li>우측 칼럼(<code>max-w-[440px]</code>) 내부의 <code>&lt;main class=&quot;flex-1 overflow-y-auto&quot;&gt;</code>가 <strong>실제 스크롤 컨테이너</strong> 역할을 한다 (<code>1440×900</code> 기준 총 콘텐츠 높이 <code>15,037.23px</code>, 최대 <code>scrollTop = 14,137.33px</code>).</li>
+</ul>
+</li>
+</ul>
+<h3>2. 360px 기준 설계 + CSS <code>zoom</code> 비례 스케일링</h3>
+<p>모바일과 데스크톱(440px 칼럼)에서 동일한 비율을 유지하려고 <strong>360px 캔버스에 <code>zoom</code>을 곱하는 방식</strong>을 쓴다.</p>
+<ul>
+<li>데스크톱 (<code>440px</code>): <code>width: 360px; zoom: 1.22222;</code> (<code>440 / 360</code>)</li>
+<li>모바일 (<code>390px</code>): <code>width: 360px; zoom: 1.08333;</code> (<code>390 / 360</code>)</li>
+<li><strong>역보정 예외</strong>: <code>position: sticky</code> 핀 구간(Section 2)과 YouTube <code>&lt;iframe&gt;</code> 섹션(Section 8)에는 <code>zoom: 0.818182</code> (<code>360 / 440</code>)를 걸어 실질 배율 <code>1.0×</code>로 되돌린다. <code>zoom</code>과 <code>sticky</code> 또는 cross-origin <code>&lt;iframe&gt;</code>이 겹칠 때 생기는 좌표 오차를 피하기 위한 우회다.</li>
+</ul>
+<h3>3. 2,110px 스크롤 핀(Pin) 스토리텔링과 수학 곡선</h3>
+<p>스크롤해도 화면이 넘어가지 않고 멈춘 채 이야기만 전환되는 구간의 정체는 <strong><code>position: sticky; top: 0</code> 스테이지 + <code>2,110px</code> 높이의 빈 스페이서(<code>spacer</code>)</strong> 조합이다. CSS <code>scroll-timeline</code>, Lottie, WebGL 없이 순수 스크롤 오프셋 계산과 보간(Lerp)으로 구현되어 있다.</p>
+<ul>
+<li><strong>구간 구조 (<code>scrollTop = 1,436.10px ~ 3,546.10px</code>, <code>offset = 0 ~ 2,110px</code>)</strong>:<ol>
+<li><strong><code>0 ~ 160px</code> (초기 정지)</strong>: 중앙 <code>220px</code> 라임 원(<code>scale(2)</code>), 내부 회색 원(<code>110px</code>, <code>scale(2)</code>), 첫 번째 카피(<code>&quot;그래서 탄생했습니다&quot;</code>)를 유지한다.</li>
+<li><strong><code>160 ~ 560px</code> (원 확장 — <code>easeInOutQuad</code>)</strong>: 정규화 값 <code>t = (offset - 160) / 400</code>에 <code>easeInOutQuad</code>를 적용해 외곽 라임 원을 <code>scale(2)</code>에서 **<code>scale(4.07068)</code>**까지 키워 <code>440×780</code> 대각선(<code>≈ 895.5px</code>)을 채우고, 내부 원은 <code>opacity: 1 → 0</code>으로 사라진다.</li>
+<li><strong><code>400 ~ 1,610px</code> (3단계 선형 크로스페이드)</strong>:<ul>
+<li>텍스트 1 페이드아웃: <code>400 ~ 560px</code></li>
+<li>텍스트 2 페이드인(<code>560 ~ 720px</code>) → 유지(<code>720 ~ 970px</code>) → 페이드아웃(<code>970 ~ 1,290px</code>)</li>
+<li>텍스트 3(브랜드 로고 + 설명) 페이드인(<code>1,290 ~ 1,610px</code>) → 유지(<code>1,610 ~ 2,110px</code>) 후 언핀(Unpin)</li>
+</ul>
+</li>
+</ol>
+</li>
+<li><strong>부드러운 정착감</strong>: 스크롤을 멈춰도 즉각 끊기지 않고 약 <code>0.9 ~ 1.1초</code>에 걸쳐 목표값으로 수렴하는 **Lerp(선형 보간)**가 적용되어 있으며, 위로 스크롤하면 정확히 역재생된다.</li>
+</ul>
+<pre><code class="language-js">const easeInOutQuad = (t) =&gt; (t &lt; 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
+const clamp = (v, min, max) =&gt; Math.min(max, Math.max(min, v));
+const lin = (offset, start, end) =&gt; clamp((offset - start) / (end - start), 0, 1);
+
+function computeTargets(offset) {
+  const e = easeInOutQuad(lin(offset, 160, 560));
+  return {
+    scale: 2 + 2.07068 * e,
+    innerOpacity: 1 - e,
+    t1: offset &lt; 400 ? 1 : 1 - lin(offset, 400, 560),
+    t2: offset &lt; 560 ? 0 : offset &lt; 720 ? lin(offset, 560, 720) : offset &lt; 970 ? 1 : 1 - lin(offset, 970, 1290),
+    t3: offset &lt; 1290 ? 0 : lin(offset, 1290, 1610),
+  };
+}
+</code></pre>
+<h3>4. 제로 높이 스티키 헤더(<code>h-0</code>), 프로스트 글라스 &amp; 테마 스위칭</h3>
+<ul>
+<li><code>&lt;header class=&quot;sticky top-0 z-20 h-0 pointer-events-none&quot;&gt;</code>: 높이를 <code>0</code>으로 두어 첫 화면 히어로 이미지 위에 여백 없이 겹쳐 시작한다.</li>
+<li><strong>글라스모피즘 (<code>scrollTop &gt; 56px</code>)</strong>: <code>backdrop-filter: blur(8px) saturate(150%)</code>, <code>background-color: color-mix(in oklab, #ffffff 10%, transparent)</code>.</li>
+<li><strong>섹션별 자동 테마 스위칭</strong>: 어두운 섹션(<code>#0e0f05</code>) 위에서는 화이트 로고·아이콘, 밝은 섹션(<code>#ffffff</code>, <code>#f4f5f8</code>, 라임) 위에서는 다크 로고·아이콘(<code>#191a1b</code>)으로 전환된다.</li>
+<li><strong>햄버거 드로어</strong>: 슬라이드 트랜지션 없이 조건부 마운트·언마운트로 즉각 열리고 닫히며, <code>#141414a6</code> 딤 백드롭을 뷰포트 전체에 깐다.</li>
+</ul>
+<h3>5. <code>scrollTop = 120px</code> 바통 터치 &amp; 단일 열림 FAQ 아코디언</h3>
+<ul>
+<li><strong>히어로 스크롤 유도 필</strong>: <code>opacity = max(0, 1 - scrollTop / 120)</code>으로 사라지다가 <code>120px</code> 이상에서 언마운트된다.</li>
+<li><strong>하단 플로팅 CTA</strong>: **<code>scrollTop &gt;= 120px</code>**부터 우측 칼럼 하단(<code>position: absolute; bottom: 0; z-index: 40</code>)에 고정 노출된다.</li>
+<li><strong>FAQ 아코디언</strong>: JavaScript 높이 측정 없이 <strong>CSS Grid Row 트릭</strong>으로 8개 항목 중 하나만 열리게 구현했다.</li>
+</ul>
+<pre><code class="language-css">.accordion-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.3s cubic-bezier(0, 0, 0.2, 1);
+}
+.accordion-item.open .accordion-panel {
+  grid-template-rows: 1fr;
+}
+.accordion-panel &gt; div {
+  overflow: hidden;
+}
+</code></pre>
+<h3>6. 하이브리드 렌더링 전략 &amp; 디자인 토큰</h3>
+<table>
+<thead>
+<tr>
+<th>구분</th>
+<th>관찰된 설계</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>하이브리드 렌더링</td>
+<td>화보·그라데이션 카드가 결합된 강점 섹션(Reason #1~3, 멤버스)은 <code>@2x/@3x</code> WebP 통이미지로 해상도를 고정하고, 표·아코디언·브러시 밑줄(SVG)·헤더·CTA는 라이브 DOM으로 구현</td>
+</tr>
+<tr>
+<td>컬러 토큰</td>
+<td>네온 라임 <code>#b6f803</code>(Primary Accent), <code>#c3f150</code>(Highlight Brush), <code>#88d305</code>(Text Accent) / 다크 <code>#0e0f05</code>, <code>#131415</code> / 라이트 <code>#ffffff</code>, <code>#f4f5f8</code>, <code>#e9eaee</code> / 텍스트 <code>#191a1b</code>, <code>#55585d</code>, <code>#6f737b</code></td>
+</tr>
+<tr>
+<td>타이포그래피</td>
+<td>브랜드 디스플레이 <code>KT Flow</code>(<code>100</code>, <code>500</code>, <code>700</code>, <code>900</code>) + 본문·UI <code>Pretendard</code>(<code>100~900</code>), <code>cqw</code> + <code>clamp()</code> 반응형 헤더 높이</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>클린룸 데모(zzz zzz) 구현과 QA에서 잡은 6가지 함정</h2>
+<p>원본 소스·이미지·폰트를 쓰지 않고 가상 브랜드 <code>zzz zzz</code>, 순수 CSS/SVG, <code>Pretendard</code>, 그리고 인터랙티브 **데이터 사용량별 포인트 환급 슬라이더(11단계)**를 더해 Vanilla HTML/CSS/JS로 재구현했다. 실제 브라우저(<code>1440×900</code>)로 스크롤·클릭 QA를 돌리면서 잡은 6가지 함정은 다음과 같다.</p>
+<ol>
+<li><strong><code>#top</code> ID와 <code>window.top</code> 전역 충돌 버그</strong><ul>
+<li><code>&lt;button id=&quot;top&quot;&gt;</code>을 두고 JS에서 <code>top.classList.toggle(...)</code>을 부르면 전역 객체 <code>window.top</code>이 먼저 잡혀 <code>TypeError</code>가 난다.</li>
+<li><strong>해결</strong>: 항상 <code>document.getElementById(&#39;top&#39;)</code>처럼 명시적으로 DOM을 조회한다.</li>
+</ul>
+</li>
+<li><strong>Lerp 감쇠 잔상(텍스트 겹침)</strong><ul>
+<li>Lerp 계수(<code>k = 0.14</code>)가 낮으면 이전 카피의 <code>opacity</code>가 <code>0.09</code>쯤 남아 다음 카피 뒤에 비친다.</li>
+<li><strong>해결</strong>: 계수를 <code>0.2</code>로 높이고 <code>opacity &lt;= 0.03</code>일 때 <code>visibility: hidden</code>으로 컷오프했다.</li>
+</ul>
+</li>
+<li><strong>고정 높이 스테이지(<code>780px</code>)가 <code>900px</code> 뷰포트에서 만드는 하단 흰 띠</strong><ul>
+<li><code>360px</code> 모바일 비율(<code>aspect-ratio: 360/725</code> 히어로, <code>height: 780px</code> 스테이지)을 그대로 두면 <code>1440×900</code> 데스크톱에서 아래 <code>120px</code>에 다음 흰 섹션이 비친다.</li>
+<li><strong>해결</strong>: 히어로는 <code>min-height: calc(100svh / var(--z, 1))</code>, 핀 스테이지는 <code>height: max(780px, 100svh)</code>로 보정했다.</li>
+</ul>
+</li>
+<li><strong>점프 스크롤 시 헤더 테마 어긋남 &amp; 라임 배경 대비</strong><ul>
+<li>단순 <code>getBoundingClientRect()</code> 루프는 빠른 스크롤이나 스티키 구간에서 테마가 엇갈리기 쉽고, 라임 배경 위 연두색 포인트 로고는 대비가 낮다.</li>
+<li><strong>해결</strong>: <code>document.elementFromPoint(colCenterX, mainTop + 32)?.closest(&#39;[data-theme]&#39;)</code>로 헤더 바로 아래 요소를 판별하고, <code>.hbar.dark</code>에서는 포인트 컬러도 <code>#191a1b</code>로 통일했다.</li>
+</ul>
+</li>
+<li><strong>드로어 딤 백드롭(<code>z-20</code>) vs 플로팅 CTA(<code>z-40</code>) 레이어 충돌</strong><ul>
+<li><code>&lt;header&gt;</code> 스택 컨텍스트(<code>z-20</code>) 안에 백드롭이 있고 CTA(<code>z-40</code>)가 바깥에 있으면, 메뉴를 열었을 때 어두운 배경 위로 라임 버튼만 뜬다.</li>
+<li><strong>해결</strong>: 드로어가 열릴 때는 CTA를 숨기거나 스택 컨텍스트를 분리한다.</li>
+</ul>
+</li>
+<li><strong>한글 어절 깨짐</strong><ul>
+<li>좁은 모바일 폭(<code>360px</code> base)에서 <code>&quot;통신이 아니 / 니까!&quot;</code>처럼 단어가 잘렸다.</li>
+<li><strong>해결</strong>: <code>body { word-break: keep-all; }</code>을 전역 적용했다.</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h2>핵심 배울 점</h2>
+<ol>
+<li><strong>전부를 움직이지 않는다 — 선택과 집중</strong>: <code>15,000px</code>가 넘는 페이지 전체에 3D나 패럴랙스를 도배하지 않았다. 브랜드 핵심을 말하는 <strong>단 하나의 <code>2,110px</code> 핀 구간</strong>에만 시선을 가두고, 나머지는 고대비 타이포그래피와 정돈된 리듬으로 속도감을 살렸다.</li>
+<li><strong>모바일 퍼스트 서비스의 PC 여백 활용법</strong>: 앱 가입 중심 서비스는 데스크톱에서 억지로 3단 그리드로 늘리기보다, <code>440px</code> 모바일 프레임을 유지하고 남은 좌측 여백을 QR·스토어 전환 패널로 쓰는 편이 구현 비용과 전환율 모두에 유리하다.</li>
+<li><strong>스크롤 애니메이션은 순수 함수로 분리한다</strong>: <code>IntersectionObserver</code> 일회성 토글은 위로 되돌아갈 때 어색해진다. <code>clamp</code> + <code>lin</code> + <code>ease</code> 순수 함수로 <code>offset → target</code>을 계산하고 <code>rAF</code> Lerp로 보간해야 양방향 스크롤이 자연스럽다.</li>
+<li><strong>CSS <code>zoom</code>의 양면성</strong>: 시안(<code>360px</code>) 수치를 그대로 확대하는 생산성은 높지만, <code>sticky</code> 컨테이너·<code>iframe</code>·좌표 API와 만날 때 역보정 비용이 생긴다.</li>
+</ol>
+<hr>
+<h2>나중에 이런 느낌을 낼 때 참고할 레퍼런스</h2>
+<h3>국내 레퍼런스</h3>
+<ul>
+<li><strong>토스(Toss) / 토스뱅크 / 토스증권 랜딩</strong>: 큰 한글 타이포그래피(<code>keep-all</code>), 스크롤 핀 스토리텔링, 직관적인 카드 UI.</li>
+<li><strong>당근 · 카카오페이 · 카카오뱅크 웹 캠페인</strong>: 모바일 앱 화면을 중앙·우측에 두고 PC 여백에 QR·설치 가이드를 고정하는 스플릿 셸 구조.</li>
+<li><strong>현대카드 · 29CM 브랜드 캠페인</strong>: 네온 컬러와 다크·화이트 고대비 전환, 굵은 디스플레이 폰트와 브러시 포인트.</li>
+</ul>
+<h3>글로벌 레퍼런스 &amp; 탐색 키워드</h3>
+<ul>
+<li><strong>Apple Product Pages (iPhone / AirPods)</strong>: Sticky + Spacer 기반 스크롤 핀 스토리텔링의 기본형.</li>
+<li><strong>Stripe · Linear · Vercel · Raycast</strong>: 다크 배경 위 미세한 <code>1px</code> 보더(<code>#ffffff1f</code>), 프로스트 글라스 헤더, 시맨틱 컬러 토큰 설계.</li>
+<li><strong>갤러리</strong>: Awwwards, Godly.website, Mobbin, Lapa Ninja</li>
+<li><strong>검색 키워드</strong>: <code>scrollytelling landing page</code>, <code>sticky scroll sequence</code>, <code>mobile-first desktop split layout</code>, <code>high-contrast neon lime dark UI</code>, <code>frosted glass sticky header</code></li>
+</ul>
+<hr>
+<h2>익혀두면 좋은 핵심 스킬 체크리스트</h2>
+<h3>CSS</h3>
+<ul>
+<li><strong><code>position: sticky</code> + Spacer 트랙</strong>: 조상 요소에 <code>overflow: hidden</code>이 있으면 sticky가 깨지므로 <code>overflow-x: clip</code>을 쓰는 습관.</li>
+<li><strong>Container Queries (<code>cqw</code>) &amp; <code>clamp()</code></strong>: 부모 칼럼 폭에 비례한 유동 헤더·메뉴 크기.</li>
+<li><strong>동적 뷰포트 단위 (<code>svh</code>, <code>dvh</code>)</strong>: 주소창 변화나 데스크톱 높이 차이로 생기는 빈 틈 방지.</li>
+<li><strong><code>backdrop-filter</code> &amp; <code>color-mix()</code></strong>: 반투명 유리 헤더와 미세 경계선.</li>
+<li><strong>CSS Grid Row 아코디언 (<code>0fr ↔ 1fr</code>)</strong>: JS 높이 측정 없는 부드러운 개폐.</li>
+<li><strong>Primitive → Semantic 디자인 토큰 계층화</strong>: 원시 색상 토큰을 역할 토큰(<code>--fill-accent-primary</code>, <code>--text-primary</code>)으로 분리.</li>
+</ul>
+<h3>JavaScript / 모션</h3>
+<ul>
+<li><strong>스크롤 정규화 수학</strong>: <code>clamp</code>, 선형 보간(<code>lin</code>), Easing(<code>easeInOutQuad</code>)으로 구간을 <code>0..1</code>로 정규화.</li>
+<li><strong><code>requestAnimationFrame</code> + Lerp 댐핑</strong>: <code>current += (target - current) * k</code>로 스크롤 떨림 제거.</li>
+<li><strong>GPU 합성 속성 우선</strong>: <code>top</code>/<code>height</code>/<code>width</code> 대신 <code>transform</code>과 <code>opacity</code>만 애니메이션해 60fps 유지.</li>
+<li><strong><code>ResizeObserver</code> &amp; <code>{ passive: true }</code></strong>: 리사이즈 대응과 스크롤 성능 최적화.</li>
+</ul>
+<h3>UX / QA</h3>
+<ul>
+<li><strong><code>elementFromPoint</code> 기반 동적 명도 대비 전환</strong>: 섹션 배경이 바뀔 때도 내비게이션 가독성 유지.</li>
+<li><strong><code>z-index</code> 스택 컨텍스트 설계</strong>: 헤더, 드로어 백드롭, 플로팅 CTA, 전역 모달 포털 계층 분리.</li>
+<li><strong>다중 뷰포트 실측 QA</strong>: 최소 <code>1440×900</code>(PC)과 <code>390×844</code>(모바일) 양쪽에서 핀 시작·종료와 잘림 확인.</li>
+</ul>
+<hr>
+<h2>사용된 모듈 &amp; 실무 추천 스택</h2>
+<h3>1. 원본 사이트 vs 클린룸 데모 비교</h3>
+<table>
+<thead>
+<tr>
+<th>항목</th>
+<th>원본 사이트 (<code>napnap.co.kr</code>) 실측</th>
+<th>클린룸 데모 (<code>zzz zzz</code>)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>프레임워크</td>
+<td>Next.js + React (App Router 구조)</td>
+<td>Zero-dependency Vanilla HTML / CSS / JS</td>
+</tr>
+<tr>
+<td>스타일링</td>
+<td>Tailwind CSS v4 (<code>@theme</code>, OKLab <code>color-mix</code>, <code>cqw</code>)</td>
+<td>순수 CSS 변수 + Container Queries</td>
+</tr>
+<tr>
+<td>스크롤 / 모션</td>
+<td>Lottie · GSAP · <code>scroll-timeline</code> 미사용 — JS 스크롤 오프셋 + Lerp + CSS <code>grid-rows</code></td>
+<td><code>requestAnimationFrame</code> Lerp + 순수 함수 + CSS Grid Row</td>
+</tr>
+<tr>
+<td>폰트</td>
+<td><code>KT Flow</code> + <code>Pretendard</code> (<code>.woff2</code>)</td>
+<td><code>Pretendard</code> CDN + <code>word-break: keep-all</code></td>
+</tr>
+<tr>
+<td>에셋</td>
+<td><code>@2x/@3x</code> WebP 화보 + 인라인 SVG + YouTube Iframe API</td>
+<td>순수 CSS 그라데이션·도형 + 인라인 SVG</td>
+</tr>
+</tbody></table>
+<h3>2. 실무(React/Next.js)에서 재구현할 때 추천하는 모듈</h3>
+<table>
+<thead>
+<tr>
+<th>목적</th>
+<th>추천 모듈</th>
+<th>실무 적용 포인트 (<code>&lt;main&gt;</code> 내부 스크롤 시)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>React 스크롤 모션</td>
+<td><code>motion</code> (구 <code>framer-motion</code>)</td>
+<td><code>useScroll({ container: mainRef, target: storyRef })</code> + <code>useTransform</code> + <code>useSpring</code>으로 2,110px 핀 + Lerp를 선언적으로 구현</td>
+</tr>
+<tr>
+<td>복잡한 타임라인·핀</td>
+<td><code>gsap</code> + <code>ScrollTrigger</code></td>
+<td>다중 섹션 핀 시퀀스에 강점. 내부 <code>&lt;main&gt;</code> 스크롤 시 <code>scroller: mainRef.current</code> 지정 필수</td>
+</tr>
+<tr>
+<td>관성 스크롤</td>
+<td><code>lenis</code></td>
+<td><code>new Lenis({ wrapper: mainEl, content: contentEl })</code>로 우측 칼럼만 부드럽게 스크롤</td>
+</tr>
+<tr>
+<td>스타일 &amp; 토큰</td>
+<td><code>tailwindcss</code> v4 + <code>clsx</code> + <code>tailwind-merge</code></td>
+<td><code>cqw</code>, <code>svh</code>, <code>inset-ring</code>, <code>backdrop-saturate</code> 등 모던 CSS 유틸리티 즉시 활용</td>
+</tr>
+<tr>
+<td>접근성 UI</td>
+<td><code>@radix-ui/react-accordion</code>, <code>react-dialog</code> (<code>shadcn/ui</code>)</td>
+<td>키보드 내비게이션과 ARIA가 보장된 단일 열림 아코디언·드로어</td>
+</tr>
+<tr>
+<td>이미지 / 아이콘</td>
+<td><code>next/image</code> + <code>lucide-react</code></td>
+<td><code>@2x/@3x</code> WebP 자동 최적화와 균일한 스트로크 SVG 아이콘</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>정리 3줄</h2>
+<ul>
+<li><code>napnap.co.kr</code>은 Lottie·GSAP 없이 <strong><code>&lt;main&gt;</code> 독립 스크롤 셸, 360px <code>zoom</code> 스케일링, 단 하나의 <code>2,110px</code> sticky+Lerp 핀 구간</strong>으로 높은 완성도를 만든다.</li>
+<li>클린룸 재구현 QA에서는 <code>window.top</code> 충돌, Lerp 잔상 컷오프, <code>100svh</code> 하단 여백, <code>elementFromPoint</code> 테마 전환, 백드롭 vs CTA <code>z-index</code>, <code>word-break: keep-all</code> 같은 디테일이 체감 품질을 갈랐다.</li>
+<li>다음 랜딩 페이지를 만들 때도 라이브러리부터 고르기 전에 <strong>스크롤 컨테이너·핀 구간 수식·헤더/CTA 상태 머신</strong>을 수치로 먼저 설계하는 편이 낫다.</li>
+</ul>
+</div>
+</section>
+</main>
+<footer><p>© 조상혁</p></footer>
+</body>
+</html>
