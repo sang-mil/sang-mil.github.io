@@ -33,7 +33,9 @@ def put_text(img,layer,reveal=1.0,alpha=1.0):
     a=m.astype(np.float32)/255*alpha
     if reveal<1:
         xs=np.arange(w,dtype=np.float32); a=a*np.clip((reveal*(w+40)-xs)/40,0,1)[None,:]
-    roi=img[y:y+h,x:x+w]
+    x0,y0=max(0,-x),max(0,-y); x1,y1=min(w,img.shape[1]-x),min(h,img.shape[0]-y)
+    if x1<=x0 or y1<=y0: return
+    a=a[y0:y1,x0:x1]; roi=img[y+y0:y+y1,x+x0:x+x1]
     roi[:]=(roi*(1-a[...,None])+np.array(c,np.float32)*a[...,None]).astype(np.uint8)
 class Video:
     def __init__(s,path):

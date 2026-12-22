@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>코드로 그린 영상 | 조상혁</title>
-<meta name="description" content="모든 장면과 소리를 코드로 만든 세로 영상 스타일 23가지">
+<meta name="description" content="모든 장면과 소리를 코드로 만든 세로 영상 스타일 30가지">
 <link rel="stylesheet" href="/style.css">
 <style>
 main,footer{max-width:960px}
@@ -26,7 +26,7 @@ figcaption span,figcaption small{color:var(--muted)}
 <main>
 <h1>코드로 그린 영상</h1>
 <p>모든 장면과 소리를 코드로 만든 9:16 스타일 모음. "이런 소스가 있었지" 하고 다시 꺼내 보는 곳.</p>
-<div class="filters" role="group" aria-label="분류"><button type="button" data-f="all" aria-pressed="true">전체 23</button><button type="button" data-f="hand" aria-pressed="false">손그림·회화 5</button><button type="button" data-f="three" aria-pressed="false">3D 6</button><button type="button" data-f="info" aria-pressed="false">설명·그래픽 5</button><button type="button" data-f="retro" aria-pressed="false">레트로·아트 7</button></div>
+<div class="filters" role="group" aria-label="분류"><button type="button" data-f="all" aria-pressed="true">전체 30</button><button type="button" data-f="hand" aria-pressed="false">손그림·회화 5</button><button type="button" data-f="three" aria-pressed="false">3D 10</button><button type="button" data-f="info" aria-pressed="false">설명·그래픽 8</button><button type="button" data-f="retro" aria-pressed="false">레트로·아트 7</button></div>
 <div class="grid">
   <figure data-g="hand">
     <video controls playsinline preload="none" poster="media/01-watercolor.jpg" src="media/01-watercolor.mp4" aria-label="수채화 호수"></video>
@@ -142,6 +142,41 @@ figcaption span,figcaption small{color:var(--muted)}
     <video controls playsinline preload="none" poster="media/23-rubberhose.jpg" src="media/23-rubberhose.mp4" aria-label="러버호스 주전자"></video>
     <figcaption><b>23 러버호스 주전자</b><span>1930년대풍 고무관 팔다리 캐릭터</span>
     <small>Python · <a href="https://github.com/sang-mil/sang-mil.github.io/blob/main/videos/src/2d/g2d.py" target="_blank" rel="noopener noreferrer">코드</a></small></figcaption>
+  </figure>
+  <figure data-g="info">
+    <video controls playsinline preload="none" poster="media/24-neobrutal.jpg" src="media/24-neobrutal.mp4" aria-label="네오 브루탈리즘 매거진"></video>
+    <figcaption><b>24 네오 브루탈리즘 매거진</b><span>굵은 테두리와 원색 블록의 잡지 편집</span>
+    <small>Python · <a href="https://github.com/sang-mil/sang-mil.github.io/blob/main/videos/src/2d/more.py" target="_blank" rel="noopener noreferrer">코드</a></small></figcaption>
+  </figure>
+  <figure data-g="info">
+    <video controls playsinline preload="none" poster="media/25-cache.jpg" src="media/25-cache.mp4" aria-label="테크 설명: 캐시"></video>
+    <figcaption><b>25 테크 설명: 캐시</b><span>지연 시간 차이를 움직임으로 비교</span>
+    <small>Python · <a href="https://github.com/sang-mil/sang-mil.github.io/blob/main/videos/src/2d/more.py" target="_blank" rel="noopener noreferrer">코드</a></small></figcaption>
+  </figure>
+  <figure data-g="info">
+    <video controls playsinline preload="none" poster="media/26-appdemo.jpg" src="media/26-appdemo.mp4" aria-label="앱 런칭 데모"></video>
+    <figcaption><b>26 앱 런칭 데모</b><span>2.5D 휴대폰 화면 시연 (가상의 앱)</span>
+    <small>Python · <a href="https://github.com/sang-mil/sang-mil.github.io/blob/main/videos/src/2d/more.py" target="_blank" rel="noopener noreferrer">코드</a></small></figcaption>
+  </figure>
+  <figure data-g="three">
+    <video controls playsinline preload="none" poster="media/27-isocity.jpg" src="media/27-isocity.mp4" aria-label="아이소메트릭 도시"></video>
+    <figcaption><b>27 아이소메트릭 도시</b><span>작은 도시가 세워지고 낮에서 밤으로</span>
+    <small>Three.js · <a href="https://github.com/sang-mil/sang-mil.github.io/blob/main/videos/src/three/more.js" target="_blank" rel="noopener noreferrer">코드</a></small></figcaption>
+  </figure>
+  <figure data-g="three">
+    <video controls playsinline preload="none" poster="media/28-hologram.jpg" src="media/28-hologram.mp4" aria-label="3D 홀로그램 구조도"></video>
+    <figcaption><b>28 3D 홀로그램 구조도</b><span>웹 요청이 오가는 길</span>
+    <small>Three.js · <a href="https://github.com/sang-mil/sang-mil.github.io/blob/main/videos/src/three/more.js" target="_blank" rel="noopener noreferrer">코드</a></small></figcaption>
+  </figure>
+  <figure data-g="three">
+    <video controls playsinline preload="none" poster="media/29-diorama.jpg" src="media/29-diorama.mp4" aria-label="패럴랙스 디오라마"></video>
+    <figcaption><b>29 패럴랙스 디오라마</b><span>겹겹의 종이 숲과 창문</span>
+    <small>Three.js · <a href="https://github.com/sang-mil/sang-mil.github.io/blob/main/videos/src/three/more.js" target="_blank" rel="noopener noreferrer">코드</a></small></figcaption>
+  </figure>
+  <figure data-g="three">
+    <video controls playsinline preload="none" poster="media/30-papercraft.jpg" src="media/30-papercraft.mp4" aria-label="종이 분해도: 부엉이"></video>
+    <figcaption><b>30 종이 분해도: 부엉이</b><span>흩어진 종이 겹이 하나로 모임</span>
+    <small>Three.js · <a href="https://github.com/sang-mil/sang-mil.github.io/blob/main/videos/src/three/more.js" target="_blank" rel="noopener noreferrer">코드</a></small></figcaption>
   </figure>
 </div>
 <section>

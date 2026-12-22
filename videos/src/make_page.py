@@ -27,6 +27,13 @@ ITEMS = [
  ('21-ukiyoe', '우키요에풍 물결', 'retro', '겹물결 무늬와 먼 산', 'Python', '2d/g2d.py'),
  ('22-psychedelic', '60년대 사이키델릭', 'retro', '일렁이는 색띠 포스터', 'Python', '2d/g2d.py'),
  ('23-rubberhose', '러버호스 주전자', 'retro', '1930년대풍 고무관 팔다리 캐릭터', 'Python', '2d/g2d.py'),
+ ('24-neobrutal', '네오 브루탈리즘 매거진', 'info', '굵은 테두리와 원색 블록의 잡지 편집', 'Python', '2d/more.py'),
+ ('25-cache', '테크 설명: 캐시', 'info', '지연 시간 차이를 움직임으로 비교', 'Python', '2d/more.py'),
+ ('26-appdemo', '앱 런칭 데모', 'info', '2.5D 휴대폰 화면 시연 (가상의 앱)', 'Python', '2d/more.py'),
+ ('27-isocity', '아이소메트릭 도시', 'three', '작은 도시가 세워지고 낮에서 밤으로', 'Three.js', 'three/more.js'),
+ ('28-hologram', '3D 홀로그램 구조도', 'three', '웹 요청이 오가는 길', 'Three.js', 'three/more.js'),
+ ('29-diorama', '패럴랙스 디오라마', 'three', '겹겹의 종이 숲과 창문', 'Three.js', 'three/more.js'),
+ ('30-papercraft', '종이 분해도: 부엉이', 'three', '흩어진 종이 겹이 하나로 모임', 'Three.js', 'three/more.js'),
 ]
 SRC = 'https://github.com/sang-mil/sang-mil.github.io/blob/main/videos/src/'
 e = html.escape
