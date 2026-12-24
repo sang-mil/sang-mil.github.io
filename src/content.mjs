@@ -34,6 +34,13 @@ export const content = {
       links: [{ label: '라이브', url: 'https://flower-rx.sangmil6369.workers.dev' }, gh('sang-mil', 'flower-rx')],
     },
     {
+      id: 'travel-map',
+      title: '여행 노선도',
+      summary: '여행지만 고르면 일정을 짜고, 하루 동선을 지도로 보여 주고, 가이드 PDF까지 만들어 주는 웹앱. 규칙과 공개 데이터로 먼저 만들고, 안 될 때만 AI를 불러요.',
+      stack: ['Python', 'Flask', 'JavaScript', 'Canvas', 'Cloudflare Workers'],
+      links: [{ label: '라이브', url: 'https://travel-map.sangmil6369.workers.dev' }, gh('sang-mil', 'travel-map')],
+    },
+    {
       id: 'mwomeog',
       title: 'mwomeog',
       summary: '뭐 먹을지 지도를 보고 결정하는 맛집 선택 서비스.',
@@ -112,7 +119,7 @@ export const content = {
         'News for Me, Event-aware Maps',
         '기업용 ERP 외주 (7월~)',
         'FloraVerse',
-        '오다 그렸다 (12월)',
+        '오다 그렸다, 여행 노선도 (12월)',
       ],
     },
   ],

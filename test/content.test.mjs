@@ -10,10 +10,10 @@ test('hero and contact carry the verbatim identity text', () => {
   assert.equal(content.contact.email, 'sangmil6369@gmail.com');
 });
 
-test('featured projects are the six ids in order', () => {
+test('featured projects are the seven ids in order', () => {
   assert.deepEqual(
     content.projects.map((p) => p.id),
-    ['floraverse', 'flower-rx', 'mwomeog', 'sugerRush', 'career-tactics', 'notion_travel_bridge'],
+    ['floraverse', 'flower-rx', 'travel-map', 'mwomeog', 'sugerRush', 'career-tactics', 'notion_travel_bridge'],
   );
 });
 
