@@ -20,6 +20,13 @@ export const content = {
 
   projects: [
     {
+      id: 'floraverse',
+      title: 'FloraVerse',
+      summary: '상황을 한 문장으로 적으면 어울리는 꽃말을 골라, 하루 한 번 링크로 꽃을 보내는 서비스. 꽃을 직접 그려서 보낼 수도 있어요.',
+      stack: ['JavaScript', 'Cloudflare Workers', 'D1', 'Workers AI', 'Three.js'],
+      links: [{ label: '라이브', url: 'https://floraverse.sangmil6369.workers.dev' }, gh('sang-mil', 'floraverse')],
+    },
+    {
       id: 'mwomeog',
       title: 'mwomeog',
       summary: '뭐 먹을지 지도를 보고 결정하는 맛집 선택 서비스.',
@@ -97,6 +104,7 @@ export const content = {
         'mwomeog, Sugar Rush, Career Tactics, Notion Travel Bridge',
         'News for Me, Event-aware Maps',
         '기업용 ERP 외주 (7월~)',
+        'FloraVerse',
       ],
     },
   ],
