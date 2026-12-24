@@ -27,6 +27,13 @@ export const content = {
       links: [{ label: '라이브', url: 'https://floraverse.sangmil6369.workers.dev' }, gh('sang-mil', 'floraverse')],
     },
     {
+      id: 'flower-rx',
+      title: '오다 그렸다',
+      summary: '아무 말이나 적으면 모르는 사람이 3D 꽃을 그려서 툭 건네는 웹사이트. 꽃잎 한 장만 그리면 3D 꽃이 피고, 친구와 나란히 비교할 수 있어요.',
+      stack: ['Three.js', 'JavaScript', 'Cloudflare Workers', 'SQLite'],
+      links: [{ label: '라이브', url: 'https://flower-rx.sangmil6369.workers.dev' }, gh('sang-mil', 'flower-rx')],
+    },
+    {
       id: 'mwomeog',
       title: 'mwomeog',
       summary: '뭐 먹을지 지도를 보고 결정하는 맛집 선택 서비스.',
@@ -105,6 +112,7 @@ export const content = {
         'News for Me, Event-aware Maps',
         '기업용 ERP 외주 (7월~)',
         'FloraVerse',
+        '오다 그렸다 (12월)',
       ],
     },
   ],
