@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>코드로 그린 영상 | 조상혁</title>
-<meta name="description" content="모든 장면과 소리를 코드로 만든 세로 영상 스타일 30가지">
+<meta name="description" content="모든 장면과 소리를 코드로 만든 영상 스타일 35가지">
 <link rel="stylesheet" href="/style.css">
 <style>
 main,footer{max-width:960px}
@@ -15,6 +15,7 @@ main,footer{max-width:960px}
 @media(min-width:720px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 figure{margin:0} figure[hidden]{display:none}
 video{width:100%;aspect-ratio:9/16;display:block;border-radius:8px;background:#000}
+.wide{grid-column:span 2} .wide video{aspect-ratio:16/9}
 figcaption{font-size:.85rem;line-height:1.5;margin-top:6px}
 figcaption b,figcaption span,figcaption small{display:block}
 figcaption span,figcaption small{color:var(--muted)}
@@ -25,8 +26,8 @@ figcaption span,figcaption small{color:var(--muted)}
 <header class="topnav"><nav><a href="/">포트폴리오</a><a href="/blog/">블로그</a><a href="/videos/">영상</a></nav></header>
 <main>
 <h1>코드로 그린 영상</h1>
-<p>모든 장면과 소리를 코드로 만든 9:16 스타일 모음. "이런 소스가 있었지" 하고 다시 꺼내 보는 곳.</p>
-<div class="filters" role="group" aria-label="분류"><button type="button" data-f="all" aria-pressed="true">전체 30</button><button type="button" data-f="hand" aria-pressed="false">손그림·회화 5</button><button type="button" data-f="three" aria-pressed="false">3D 10</button><button type="button" data-f="info" aria-pressed="false">설명·그래픽 8</button><button type="button" data-f="retro" aria-pressed="false">레트로·아트 7</button></div>
+<p>모든 장면과 소리를 코드로 만든 영상 스타일 모음. "이런 소스가 있었지" 하고 다시 꺼내 보는 곳.</p>
+<div class="filters" role="group" aria-label="분류"><button type="button" data-f="all" aria-pressed="true">전체 35</button><button type="button" data-f="hand" aria-pressed="false">손그림·회화 6</button><button type="button" data-f="three" aria-pressed="false">3D 11</button><button type="button" data-f="info" aria-pressed="false">설명·그래픽 10</button><button type="button" data-f="retro" aria-pressed="false">레트로·아트 8</button></div>
 <div class="grid">
   <figure data-g="hand">
     <video controls playsinline preload="none" poster="media/01-watercolor.jpg" src="media/01-watercolor.mp4" aria-label="수채화 호수"></video>
@@ -177,6 +178,31 @@ figcaption span,figcaption small{color:var(--muted)}
     <video controls playsinline preload="none" poster="media/30-papercraft.jpg" src="media/30-papercraft.mp4" aria-label="종이 분해도: 부엉이"></video>
     <figcaption><b>30 종이 분해도: 부엉이</b><span>흩어진 종이 겹이 하나로 모임</span>
     <small>Three.js · <a href="https://github.com/sang-mil/sang-mil.github.io/blob/main/videos/src/three/more.js" target="_blank" rel="noopener noreferrer">코드</a></small></figcaption>
+  </figure>
+  <figure data-g="info" class="wide">
+    <video controls playsinline preload="none" poster="media/31-claude-animation-skills.jpg" src="media/31-claude-animation-skills.mp4" aria-label="커피 한 잔: 모션 그래픽"></video>
+    <figcaption><b>31 커피 한 잔: 모션 그래픽</b><span>원두가 가루, 물방울, 커피잔으로 이어서 변함</span>
+    <small>Canvas</small></figcaption>
+  </figure>
+  <figure data-g="info" class="wide">
+    <video controls playsinline preload="none" poster="media/32-explainer-video.jpg" src="media/32-explainer-video.mp4" aria-label="커피 한 잔: 인포그래픽"></video>
+    <figcaption><b>32 커피 한 잔: 인포그래픽</b><span>핸드드립 4단계를 단면도와 시간축으로</span>
+    <small>Canvas</small></figcaption>
+  </figure>
+  <figure data-g="retro" class="wide">
+    <video controls playsinline preload="none" poster="media/33-lemo-opuscar.jpg" src="media/33-lemo-opuscar.mp4" aria-label="커피 한 잔: 자동차 광고"></video>
+    <figcaption><b>33 커피 한 잔: 자동차 광고</b><span>원두를 싣고 달리는 레트로 포스터풍 광고</span>
+    <small>Canvas</small></figcaption>
+  </figure>
+  <figure data-g="hand" class="wide">
+    <video controls playsinline preload="none" poster="media/34-stickman-video-director.jpg" src="media/34-stickman-video-director.mp4" aria-label="커피 한 잔: 스틱맨"></video>
+    <figcaption><b>34 커피 한 잔: 스틱맨</b><span>배터리 3%인 스틱맨이 커피로 충전됨</span>
+    <small>Canvas</small></figcaption>
+  </figure>
+  <figure data-g="three">
+    <video controls playsinline preload="none" poster="media/35-claude-animated-shorts.jpg" src="media/35-claude-animated-shorts.mp4" aria-label="커피 한 잔: 3D 쇼츠"></video>
+    <figcaption><b>35 커피 한 잔: 3D 쇼츠</b><span>3D 주방에서 원두 캐릭터가 커피가 됨</span>
+    <small>Three.js</small></figcaption>
   </figure>
 </div>
 <section>

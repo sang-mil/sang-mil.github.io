@@ -2,7 +2,7 @@
 """videos/index.html 을 만든다. 영상을 추가하면 ITEMS 에 한 줄 넣고 다시 실행."""
 import os, html
 G = {'hand': '손그림·회화', 'three': '3D', 'info': '설명·그래픽', 'retro': '레트로·아트'}
-# (파일이름, 제목, 분류, 한 줄 설명, 도구, 소스)
+# (파일이름, 제목, 분류, 한 줄 설명, 도구, 소스). 소스가 저장소에 없으면 None
 ITEMS = [
  ('01-watercolor', '수채화 호수', 'hand', '번지는 물감, 종이 질감, 물 위 반영', 'Python', '2d/watercolor.py'),
  ('02-painting', '움직이는 회화 밤마을', 'hand', '붓 자국이 흐르는 유화풍 밤 풍경', 'Python', '2d/painting.py'),
@@ -34,15 +34,24 @@ ITEMS = [
  ('28-hologram', '3D 홀로그램 구조도', 'three', '웹 요청이 오가는 길', 'Three.js', 'three/more.js'),
  ('29-diorama', '패럴랙스 디오라마', 'three', '겹겹의 종이 숲과 창문', 'Three.js', 'three/more.js'),
  ('30-papercraft', '종이 분해도: 부엉이', 'three', '흩어진 종이 겹이 하나로 모임', 'Three.js', 'three/more.js'),
+ ('31-claude-animation-skills', '커피 한 잔: 모션 그래픽', 'info', '원두가 가루, 물방울, 커피잔으로 이어서 변함', 'Canvas', None),
+ ('32-explainer-video', '커피 한 잔: 인포그래픽', 'info', '핸드드립 4단계를 단면도와 시간축으로', 'Canvas', None),
+ ('33-lemo-opuscar', '커피 한 잔: 자동차 광고', 'retro', '원두를 싣고 달리는 레트로 포스터풍 광고', 'Canvas', None),
+ ('34-stickman-video-director', '커피 한 잔: 스틱맨', 'hand', '배터리 3%인 스틱맨이 커피로 충전됨', 'Canvas', None),
+ ('35-claude-animated-shorts', '커피 한 잔: 3D 쇼츠', 'three', '3D 주방에서 원두 캐릭터가 커피가 됨', 'Three.js', None),
 ]
+# 16:9 가로 영상 (두 칸 폭으로 표시)
+WIDE = {'31-claude-animation-skills', '32-explainer-video', '33-lemo-opuscar', '34-stickman-video-director'}
 SRC = 'https://github.com/sang-mil/sang-mil.github.io/blob/main/videos/src/'
 e = html.escape
 cards = []
 for slug, title, group, desc, tool, src in ITEMS:
-    cards.append(f'''  <figure data-g="{group}">
+    wide = ' class="wide"' if slug in WIDE else ''
+    link = f' · <a href="{SRC}{src}" target="_blank" rel="noopener noreferrer">코드</a>' if src else ''
+    cards.append(f'''  <figure data-g="{group}"{wide}>
     <video controls playsinline preload="none" poster="media/{slug}.jpg" src="media/{slug}.mp4" aria-label="{e(title)}"></video>
     <figcaption><b>{slug[:2]} {e(title)}</b><span>{e(desc)}</span>
-    <small>{e(tool)} · <a href="{SRC}{src}" target="_blank" rel="noopener noreferrer">코드</a></small></figcaption>
+    <small>{e(tool)}{link}</small></figcaption>
   </figure>''')
 buttons = '<button type="button" data-f="all" aria-pressed="true">전체 %d</button>' % len(ITEMS)
 buttons += ''.join(f'<button type="button" data-f="{k}" aria-pressed="false">{v} {sum(i[2]==k for i in ITEMS)}</button>' for k, v in G.items())
@@ -52,7 +61,7 @@ page = f'''<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>코드로 그린 영상 | 조상혁</title>
-<meta name="description" content="모든 장면과 소리를 코드로 만든 세로 영상 스타일 {len(ITEMS)}가지">
+<meta name="description" content="모든 장면과 소리를 코드로 만든 영상 스타일 {len(ITEMS)}가지">
 <link rel="stylesheet" href="/style.css">
 <style>
 main,footer{{max-width:960px}}
@@ -63,6 +72,7 @@ main,footer{{max-width:960px}}
 @media(min-width:720px){{.grid{{grid-template-columns:repeat(4,minmax(0,1fr))}}}}
 figure{{margin:0}} figure[hidden]{{display:none}}
 video{{width:100%;aspect-ratio:9/16;display:block;border-radius:8px;background:#000}}
+.wide{{grid-column:span 2}} .wide video{{aspect-ratio:16/9}}
 figcaption{{font-size:.85rem;line-height:1.5;margin-top:6px}}
 figcaption b,figcaption span,figcaption small{{display:block}}
 figcaption span,figcaption small{{color:var(--muted)}}
@@ -73,7 +83,7 @@ figcaption span,figcaption small{{color:var(--muted)}}
 <header class="topnav"><nav><a href="/">포트폴리오</a><a href="/blog/">블로그</a><a href="/videos/">영상</a></nav></header>
 <main>
 <h1>코드로 그린 영상</h1>
-<p>모든 장면과 소리를 코드로 만든 9:16 스타일 모음. "이런 소스가 있었지" 하고 다시 꺼내 보는 곳.</p>
+<p>모든 장면과 소리를 코드로 만든 영상 스타일 모음. "이런 소스가 있었지" 하고 다시 꺼내 보는 곳.</p>
 <div class="filters" role="group" aria-label="분류">{buttons}</div>
 <div class="grid">
 {chr(10).join(cards)}
