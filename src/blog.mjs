@@ -4,6 +4,7 @@ import { escapeHtml as e } from './render.mjs';
 // 새 카테고리는 여기에 추가한다. 글에 category가 없으면 첫 번째 카테고리가 된다.
 export const CATEGORIES = [
   { name: 'IT 공부', slug: 'it' },
+  { name: '기획 노트', slug: 'planning' },
   { name: '비문학 풀기', slug: 'bimunhak' },
   { name: '비즈니스 모델', slug: 'bm' },
 ];

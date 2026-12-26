@@ -10,10 +10,10 @@ test('hero and contact carry the verbatim identity text', () => {
   assert.equal(content.contact.email, 'sangmil6369@gmail.com');
 });
 
-test('featured projects are the seven ids in order', () => {
+test('featured projects are the eight ids in order', () => {
   assert.deepEqual(
     content.projects.map((p) => p.id),
-    ['floraverse', 'flower-rx', 'travel-map', 'mwomeog', 'sugerRush', 'career-tactics', 'notion_travel_bridge'],
+    ['geoulmot', 'floraverse', 'flower-rx', 'travel-map', 'mwomeog', 'sugerRush', 'career-tactics', 'notion_travel_bridge'],
   );
 });
 
@@ -24,13 +24,13 @@ test('more lists the five ids in order', () => {
   );
 });
 
-test('every project has a summary, a stack, and a github repo link', () => {
+test('every project has a summary, a stack, and a repo link or a write-up', () => {
   for (const p of [...content.projects, ...content.more]) {
     assert.ok(p.summary && p.summary.length > 0, `${p.id} summary`);
     assert.ok(p.stack.length > 0, `${p.id} stack`);
     assert.ok(
-      p.links.some((l) => l.url.startsWith('https://github.com/')),
-      `${p.id} repo link`,
+      p.links.some((l) => /^https:\/\/(github\.com|sang-mil\.github\.io\/blog)\//.test(l.url)),
+      `${p.id} repo link or write-up`,
     );
   }
 });

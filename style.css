@@ -107,6 +107,7 @@ footer { color: var(--muted); font-size: 0.85rem; padding-top: 28px; padding-bot
 .post-body summary { cursor: pointer; font-weight: 600; }
 .post-body table { border-collapse: collapse; margin: 10px 0; font-size: 0.95rem; }
 .post-body th, .post-body td { border: 1px solid var(--line); padding: 4px 10px; }
+.post-body .keep-words th, .post-body .keep-words td { overflow-wrap: break-word; word-break: keep-all; }
 
 .post-body { margin-top: 16px; overflow-wrap: anywhere; }
 .post-body img { max-width: 100%; height: auto; }

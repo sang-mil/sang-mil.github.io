@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>거울못 공부 노트: 게임에 들어간 기술 10가지 | 조상혁</title>
+<meta name="description" content="AI와 함께 만든 게임을 나중에 내 것으로 만들기 위한 노트. 기술마다 쉬운 설명, 소스에서 찾을 말, 작은 연습을 붙였다.">
+<meta property="og:title" content="거울못 공부 노트: 게임에 들어간 기술 10가지 | 조상혁">
+<meta property="og:description" content="AI와 함께 만든 게임을 나중에 내 것으로 만들기 위한 노트. 기술마다 쉬운 설명, 소스에서 찾을 말, 작은 연습을 붙였다.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="/style.css">
+<script>document.documentElement.classList.add('js')</script>
+<script src="/enhance.js" defer></script>
+</head>
+<body>
+<div class="progress" aria-hidden="true"></div>
+<header class="topnav">
+  <nav><a href="/">포트폴리오</a><a href="/blog/">블로그</a><a href="/videos/">영상</a></nav>
+</header>
+<main>
+<section id="post">
+  <p><a href="/blog/">← 블로그</a></p>
+  <h1 class="page-title">거울못 공부 노트: 게임에 들어간 기술 10가지</h1>
+  <p class="meta">2026-12-26 · <a href="/blog/category/it/">IT 공부</a></p>
+  <nav class="toc" id="toc" aria-label="목차"><p class="toc-title">목차</p><ol><li class="toc-d2"><a href="#sec-1">이 노트 쓰는 법</a></li><li class="toc-d2"><a href="#sec-2">추천 순서</a></li><li class="toc-d2"><a href="#sec-3">게임 루프</a></li><li class="toc-d2"><a href="#sec-4">버릇 세기</a></li><li class="toc-d2"><a href="#sec-5">상태 기계</a></li><li class="toc-d2"><a href="#sec-6">터치 조작</a></li><li class="toc-d2"><a href="#sec-7">Web Audio</a></li><li class="toc-d2"><a href="#sec-8">코드로 그린 픽셀 캐릭터</a></li><li class="toc-d2"><a href="#sec-9">three.js</a></li><li class="toc-d2"><a href="#sec-10">셰이더와 물 반사</a></li><li class="toc-d2"><a href="#sec-11">서버와 데이터베이스</a></li><li class="toc-d2"><a href="#sec-12">자동 플레이 봇</a></li><li class="toc-d2"><a href="#sec-13">이해했는지 확인하기</a></li></ol></nav>
+  <a class="toc-top" href="#toc" aria-label="목차로 이동">↑ 목차</a>
+  <div class="post-body"><p>「<a href="/blog/geoulmot/">거울못</a>」은 코드를 Claude가 썼어요. 돌아가는 건 봤지만 속은 아직 다 몰라요. 그래서 <strong>나중에 하나씩 뜯어보려고</strong> 만든 노트예요.</p>
+<h2 id="sec-1">이 노트 쓰는 법</h2>
+<ol>
+<li><a href="https://geoulmot.sangmil6369.workers.dev">게임</a>을 PC 크롬으로 열고 <code>Ctrl + U</code>를 눌러 소스를 봐요. (맥은 <code>⌘ + ⌥ + U</code>)</li>
+<li><code>Ctrl + F</code>로 아래 <strong>찾을 말</strong>을 검색해요.</li>
+<li>전부 읽지 말고, <strong>작은 연습</strong> 하나만 해 봐요. 빈 HTML 파일 하나면 돼요.</li>
+</ol>
+<p>코드가 빽빽해서 처음엔 안 읽히는 게 정상이에요. 찾은 줄을 복사해 AI에게 &quot;한 줄씩 풀어 줘&quot;라고 물어도 좋아요.</p>
+<h2 id="sec-2">추천 순서</h2>
+<div class="keep-words"><table>
+<thead>
+<tr>
+<th>순서</th>
+<th>기술</th>
+<th>먼저 하는 이유</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>게임 루프</td>
+<td>모든 게임의 뼈대</td>
+</tr>
+<tr>
+<td>2</td>
+<td>버릇 세기</td>
+<td>이 게임의 핵심인데 가장 쉬움</td>
+</tr>
+<tr>
+<td>3</td>
+<td>상태 기계</td>
+<td>적이 움직이는 원리</td>
+</tr>
+<tr>
+<td>4</td>
+<td>터치 조작</td>
+<td>바로 만져 볼 수 있음</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Web Audio</td>
+<td>짧은 코드로 결과가 나옴</td>
+</tr>
+<tr>
+<td>6</td>
+<td>픽셀 캐릭터</td>
+<td>좌표와 색</td>
+</tr>
+<tr>
+<td>7</td>
+<td>three.js</td>
+<td>3D로 넘어가기</td>
+</tr>
+<tr>
+<td>8</td>
+<td>셰이더</td>
+<td>가장 낯선 부분, 뒤로</td>
+</tr>
+<tr>
+<td>9</td>
+<td>서버와 데이터베이스</td>
+<td>화면 밖의 세계</td>
+</tr>
+<tr>
+<td>10</td>
+<td>자동 플레이 봇</td>
+<td>만든 것을 확인하기</td>
+</tr>
+</tbody></table>
+</div><h2 id="sec-3">게임 루프</h2>
+<p><strong>쉽게 말하면</strong> 플립북이에요. 1초에 60번, 조금 움직이고 다시 그려요.</p>
+<p><strong>거울못에서는</strong> 컴퓨터가 느려도 게임 속도가 같도록, 시간을 1/60초씩 잘라서 계산해요. 칼이 맞는 순간 잠깐 멈추는 손맛도 여기서 나와요.</p>
+<p><strong>찾을 말</strong> <code>requestAnimationFrame</code>, <code>function step</code></p>
+<p><strong>작은 연습</strong> 네모 하나를 왼쪽에서 오른쪽으로 움직이기. 그다음 스페이스를 누르면 0.1초 멈추게 하기.</p>
+<p><strong>검색어</strong> 게임 루프, delta time, fixed timestep, hitstop</p>
+<h2 id="sec-4">버릇 세기</h2>
+<p><strong>쉽게 말하면</strong> 최근 행동을 적어 두고, 가장 많이 나온 걸 고르는 일이에요. 어려운 AI가 아니라 <strong>세기와 나누기</strong>예요.</p>
+<p><strong>거울못에서는</strong> 최근 20번의 회피 방향과 공격 종류를 기억해요. 핵심만 줄이면 이래요.</p>
+<pre><code class="language-js">const dodges = [];            // 최근 피한 방향
+
+function remember(dir) {
+  dodges.push(dir);
+  if (dodges.length &gt; 20) dodges.shift();   // 오래된 건 잊는다
+}
+
+function favorite() {
+  const count = {};
+  for (const d of dodges) count[d] = (count[d] || 0) + 1;
+  return Object.entries(count).sort((a, b) =&gt; b[1] - a[1])[0];
+}
+</code></pre>
+<p><strong>찾을 말</strong> <code>function habit</code></p>
+<p><strong>작은 연습</strong> 컴퓨터가 내 버릇을 읽는 가위바위보. 내가 가장 자주 낸 손을 이기는 손을 내게 하기.</p>
+<p><strong>검색어</strong> 빈도, 확률, 마르코프 체인(다음 단계)</p>
+<h2 id="sec-5">상태 기계</h2>
+<p><strong>쉽게 말하면</strong> &quot;지금 무엇을 하는 중인가&quot;를 한 단어로 정해 두는 방법이에요.</p>
+<p><strong>거울못에서는</strong> 적이 <code>다가가기 → 준비 → 공격 → 빈틈</code>을 돌아요. &quot;준비&quot;가 눈에 보여야 피할 수 있고, &quot;빈틈&quot;이 있어야 반격할 수 있어요.</p>
+<p><strong>찾을 말</strong> <code>&#39;wind&#39;</code> (공격 준비 상태)</p>
+<p><strong>작은 연습</strong> 종이에 적 하나의 상태를 동그라미로 그리고, 넘어가는 조건을 화살표에 적기. 그대로 <code>if</code>문으로 옮기기.</p>
+<p><strong>검색어</strong> finite state machine, 게임 적 AI</p>
+<h2 id="sec-6">터치 조작</h2>
+<p><strong>쉽게 말하면</strong> 손가락마다 번호가 있어요. 번호로 구분하면 왼손은 이동, 오른손은 공격을 동시에 할 수 있어요.</p>
+<p><strong>찾을 말</strong> <code>pointerId</code>, <code>onpointerdown</code></p>
+<p><strong>작은 연습</strong> 화면을 누른 손가락마다 원을 하나씩 그리기.</p>
+<p><strong>검색어</strong> Pointer Events, 가상 조이스틱, multi touch</p>
+<h2 id="sec-7">Web Audio</h2>
+<p><strong>쉽게 말하면</strong> 소리는 떨림이에요. 1초에 몇 번 떨지 정하면 음이 되고, 빠르게 바꾸면 효과음이 돼요.</p>
+<p><strong>거울못에서는</strong> 소리 파일이 하나도 없어요. 칼 소리도 종소리도 코드가 만들어요.</p>
+<p><strong>찾을 말</strong> <code>function tone</code>, <code>createOscillator</code></p>
+<p><strong>작은 연습</strong> 버튼을 누르면 440Hz 소리를 0.2초 내기. 그다음 880에서 110으로 뚝 떨어뜨려 보기.</p>
+<p><strong>검색어</strong> oscillator, gain, envelope</p>
+<h2 id="sec-8">코드로 그린 픽셀 캐릭터</h2>
+<p><strong>쉽게 말하면</strong> 관절 위치만 정하고, 그 사이를 두꺼운 점으로 채워요. 졸라맨에 살을 붙이는 것과 같아요.</p>
+<p><strong>거울못에서는</strong> 자세마다 그림을 그리지 않고 관절 각도만 바꿔요. 그래서 자세와 자세 사이도 부드럽게 이어져요.</p>
+<p><strong>찾을 말</strong> <code>function drawFig</code>, <code>function poseOf</code></p>
+<p><strong>작은 연습</strong> 캔버스에 점 5개(머리, 어깨, 손, 허리, 발)를 찍고 선으로 잇기. 손 위치만 움직여 보기.</p>
+<p><strong>검색어</strong> canvas 2D, 보간(lerp), palette</p>
+<h2 id="sec-9">three.js</h2>
+<p><strong>쉽게 말하면</strong> 무대, 카메라, 배우예요. 무대에 물건을 놓고 카메라로 찍어요.</p>
+<p><strong>거울못에서는</strong> 배경과 물은 3D, 캐릭터는 납작한 그림이에요. 이 섞인 방식을 2.5D라고 불러요.</p>
+<p><strong>찾을 말</strong> <code>new THREE.Mesh</code>, <code>PlaneGeometry</code></p>
+<p><strong>작은 연습</strong> 공식 문서의 첫 예제인 도는 정육면체를 만들고, 카메라 위치만 바꿔 보기.</p>
+<p><strong>검색어</strong> three.js Creating a scene, 2.5D, billboard</p>
+<h2 id="sec-10">셰이더와 물 반사</h2>
+<p><strong>쉽게 말하면</strong> 셰이더는 화면의 점 하나하나가 &quot;나는 무슨 색이지?&quot;를 스스로 계산하는 작은 프로그램이에요.</p>
+<p><strong>거울못에서는</strong> 세상을 뒤집어 한 번 더 찍고, 그 사진을 물 위에 붙인 뒤, 붙이는 위치를 물결처럼 흔들어요.</p>
+<p><strong>찾을 말</strong> <code>WebGLRenderTarget</code>, <code>ShaderMaterial</code></p>
+<p><strong>작은 연습</strong> 셰이더 연습 사이트에서 화면을 왼쪽은 검정, 오른쪽은 빨강으로 칠하기. 그다음 <code>sin</code>으로 흔들기.</p>
+<p><strong>검색어</strong> The Book of Shaders, fragment shader, UV</p>
+<h2 id="sec-11">서버와 데이터베이스</h2>
+<p><strong>쉽게 말하면</strong> 서버는 부탁을 받는 창구, 데이터베이스는 장부예요.</p>
+<p><strong>거울못에서는</strong> 게임이 점수를 보내면 서버가 <strong>말이 되는 점수인지</strong> 먼저 봐요. 너무 빨리 깼거나 나올 수 없는 점수면 돌려보내고, 통과하면 장부에 적어요. 화면에서 온 값은 누구나 바꿀 수 있어서, 그대로 믿으면 안 돼요.</p>
+<p>랭킹을 꺼내는 부탁은 이런 모양이에요.</p>
+<pre><code class="language-sql">SELECT name, score FROM scores ORDER BY score DESC LIMIT 50;
+</code></pre>
+<p>서버 코드는 브라우저 소스에는 보이지 않아요. 이것도 서버의 특징이에요.</p>
+<p><strong>작은 연습</strong> 표 하나에 이름과 점수를 5줄 넣고, 위 문장으로 1등부터 꺼내기.</p>
+<p><strong>검색어</strong> SQL SELECT, API, HTTP POST, 서버 측 검증</p>
+<h2 id="sec-12">자동 플레이 봇</h2>
+<p><strong>쉽게 말하면</strong> 나 대신 게임을 수십 판 해 주는 프로그램이에요.</p>
+<p><strong>거울못에서는</strong> 못하는 봇, 보통 봇, 버릇을 읽는 봇을 싸우게 해서 &quot;읽으면 유리하다&quot;는 기획이 실제로 되는지 봤어요. 재미까지 재 주지는 못해요. 그건 사람이 해 봐야 알아요.</p>
+<p><strong>작은 연습</strong> 버릇 세기에서 만든 가위바위보를 컴퓨터끼리 1,000판 시키고 이긴 비율 세기.</p>
+<p><strong>검색어</strong> Playwright, 시뮬레이션, 밸런스 테스트</p>
+<h2 id="sec-13">이해했는지 확인하기</h2>
+<p>보지 않고 대답할 수 있으면 다음으로 넘어가요.</p>
+<ul>
+<li>화면이 느린 컴퓨터에서도 게임 속도가 같은 이유는?</li>
+<li>거울 보스는 내가 다음에 어디로 피할지 어떻게 짐작할까?</li>
+<li>적에게 &quot;준비&quot; 상태가 없으면 게임이 어떻게 될까?</li>
+<li>점수를 왜 서버에서 한 번 더 검사할까?</li>
+</ul>
+</div>
+</section>
+</main>
+<footer><p>© 조상혁</p></footer>
+</body>
+</html>

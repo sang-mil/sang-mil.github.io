@@ -20,6 +20,17 @@ export const content = {
 
   projects: [
     {
+      id: 'geoulmot',
+      title: '거울못',
+      summary: '물에 비친 내가 내 버릇을 배워서 덤벼 오는 2.5D 액션게임. 강해질수록 물속의 나도 강해지고, 랭킹에 오른 사람의 그림자와는 거꾸로 내가 상대의 버릇을 읽어 싸워요.',
+      stack: ['게임 기획', 'Three.js', 'Web Audio', 'Cloudflare Workers', 'D1'],
+      links: [
+        { label: '플레이', url: 'https://geoulmot.sangmil6369.workers.dev' },
+        { label: '기획 노트', url: 'https://sang-mil.github.io/blog/geoulmot/' },
+        { label: '공부 노트', url: 'https://sang-mil.github.io/blog/geoulmot-study/' },
+      ],
+    },
+    {
       id: 'floraverse',
       title: 'FloraVerse',
       summary: '상황을 한 문장으로 적으면 어울리는 꽃말을 골라, 하루 한 번 링크로 꽃을 보내는 서비스. 꽃을 직접 그려서 보낼 수도 있어요.',
@@ -119,7 +130,7 @@ export const content = {
         'News for Me, Event-aware Maps',
         '기업용 ERP 외주 (7월~)',
         'FloraVerse',
-        '오다 그렸다, 여행 노선도 (12월)',
+        '오다 그렸다, 여행 노선도, 거울못 (12월)',
       ],
     },
   ],

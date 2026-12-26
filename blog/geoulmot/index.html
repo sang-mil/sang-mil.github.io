@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>거울못: 내 버릇을 배우는 적과 싸우는 게임을 기획하다 | 조상혁</title>
+<meta name="description" content="강해질수록 물속의 나도 강해진다. 2.5D 액션게임 「거울못」을 왜 이렇게 만들었는지 정리한 기획 노트.">
+<meta property="og:title" content="거울못: 내 버릇을 배우는 적과 싸우는 게임을 기획하다 | 조상혁">
+<meta property="og:description" content="강해질수록 물속의 나도 강해진다. 2.5D 액션게임 「거울못」을 왜 이렇게 만들었는지 정리한 기획 노트.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="/style.css">
+<script>document.documentElement.classList.add('js')</script>
+<script src="/enhance.js" defer></script>
+</head>
+<body>
+<div class="progress" aria-hidden="true"></div>
+<header class="topnav">
+  <nav><a href="/">포트폴리오</a><a href="/blog/">블로그</a><a href="/videos/">영상</a></nav>
+</header>
+<main>
+<section id="post">
+  <p><a href="/blog/">← 블로그</a></p>
+  <h1 class="page-title">거울못: 내 버릇을 배우는 적과 싸우는 게임을 기획하다</h1>
+  <p class="meta">2026-12-26 · <a href="/blog/category/planning/">기획 노트</a></p>
+  <nav class="toc" id="toc" aria-label="목차"><p class="toc-title">목차</p><ol><li class="toc-d2"><a href="#sec-1">한눈에 보기</a></li><li class="toc-d2"><a href="#sec-2">출발점: 게임이 나를 관찰한다면</a></li><li class="toc-d2"><a href="#sec-3">핵심 고리</a></li><li class="toc-d2"><a href="#sec-4">한마디가 게임을 바꾼 과정</a></li><li class="toc-d2"><a href="#sec-5">전장마다 싸우는 법이 다르게</a></li><li class="toc-d2"><a href="#sec-6">그림자 대련: 규칙을 뒤집다</a></li><li class="toc-d2"><a href="#sec-7">기획이 맞는지 확인하기</a></li><li class="toc-d2"><a href="#sec-8">아직 모르는 것</a></li><li class="toc-d2"><a href="#sec-9">들어간 기술 (목차만)</a></li></ol></nav>
+  <a class="toc-top" href="#toc" aria-label="목차로 이동">↑ 목차</a>
+  <div class="post-body"><p><img src="/blog/geoulmot/cover.jpg" alt="거울못 대표 그림"></p>
+<p><strong><a href="https://geoulmot.sangmil6369.workers.dev">바로 플레이하기</a></strong> · 설치 없이 PC와 휴대폰 브라우저에서 돼요. 휴대폰은 가로로 돌리면 편해요.</p>
+<blockquote>
+<p>물에 비친 내가 내 버릇을 배운다.</p>
+</blockquote>
+<h2 id="sec-1">한눈에 보기</h2>
+<div class="keep-words"><table>
+<thead>
+<tr>
+<th>항목</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>장르</td>
+<td>2.5D 액션 (물 위에서 싸우는 검객)</td>
+</tr>
+<tr>
+<td>한 판</td>
+<td>물결 10번, 마지막은 물에 비친 나</td>
+</tr>
+<tr>
+<td>재미</td>
+<td>강해지는 맛 + 내 버릇을 들키는 긴장</td>
+</tr>
+<tr>
+<td>전장</td>
+<td>노을 못, 달밤 대숲, 얼음 못</td>
+</tr>
+<tr>
+<td>경쟁</td>
+<td>공개 랭킹, 랭커의 그림자와 90초 대련</td>
+</tr>
+<tr>
+<td>역할</td>
+<td>아이디어·방향·플레이 판단은 나, 세부 설계와 코드는 Claude와 함께 (바이브코딩)</td>
+</tr>
+</tbody></table>
+</div><h2 id="sec-2">출발점: 게임이 나를 관찰한다면</h2>
+<p>액션게임의 보스는 보통 정해진 패턴으로 싸워요. 패턴을 외우면 그때부터는 쉬워지죠. 그래서 반대로 생각했어요. <strong>내가 보스를 외우는 게 아니라, 보스가 나를 외우면 어떨까?</strong></p>
+<p>「거울못」의 못은 내가 싸우는 내내 세 가지를 지켜봐요.</p>
+<ul>
+<li>어느 쪽으로 피하는지</li>
+<li>약하게 때리는지, 세게 때리는지</li>
+<li>가까이 붙는지, 떨어져서 싸우는지</li>
+</ul>
+<p>마지막에 나오는 물에 비친 나는 이 기록으로 다음 행동을 예측해요. 늘 오른쪽으로 피했다면, 오른쪽을 먼저 베어 와요.</p>
+<p><img src="/blog/geoulmot/mirror.jpg" alt="물에 비친 나와의 싸움. 아래에 못이 배운 내 버릇이 보인다"></p>
+<p>화면 아래에는 못이 배운 내 버릇을 숫자로 보여 줘요. 몰래 읽으면 그냥 어려운 보스지만, <strong>읽혔다는 걸 알려 주면 버릇을 바꾸는 재미</strong>가 생기니까요.</p>
+<h2 id="sec-3">핵심 고리</h2>
+<div class="diagram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 372" style="display:block;margin:16px auto;width:100%;max-width:400px;height:auto" role="img" aria-label="싸우면 못이 버릇을 기록하고, 나는 레벨업으로 강해지고, 물속의 나도 강해져서, 버릇을 바꿔 다시 싸우게 되는 순환" font-family="inherit"><defs><marker id="g-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--muted)"/></marker></defs><g style="fill:none;stroke:var(--accent);stroke-width:1.5"><rect x="20" y="8" width="250" height="56" rx="8"/><rect x="20" y="184" width="250" height="56" rx="8"/></g><g style="fill:none;stroke:#e0653a;stroke-width:1.5"><rect x="20" y="96" width="250" height="56" rx="8"/><rect x="20" y="272" width="250" height="56" rx="8"/></g><g style="fill:none;stroke:var(--muted);stroke-width:1.5"><path d="M145 66V92" marker-end="url(#g-a)"/><path d="M145 154V180" marker-end="url(#g-a)"/><path d="M145 242V268" marker-end="url(#g-a)"/><path d="M272 300H330V36H276" marker-end="url(#g-a)"/></g><g style="fill:var(--fg)" text-anchor="middle" font-size="15" font-weight="700"><text x="145" y="32">싸운다</text><text x="145" y="120">버릇이 쌓인다</text><text x="145" y="208">강해진다</text><text x="145" y="296">그림자도 강해진다</text></g><g style="fill:var(--muted)" text-anchor="middle" font-size="12.5"><text x="145" y="52">베기, 세게 베기, 피하기</text><text x="145" y="140">최근 20번을 기억</text><text x="145" y="228">레벨업, 능력 13가지</text><text x="145" y="316">읽히면 버릇을 바꾼다</text></g><g font-size="12.5" style="fill:var(--fg)"><rect x="60" y="348" width="12" height="12" rx="2" style="fill:var(--accent)"/><text x="78" y="358.5">나</text><rect x="130" y="348" width="12" height="12" rx="2" fill="#e0653a"/><text x="148" y="358.5">물속의 나</text></g></svg></div><p>한쪽만 강해지면 금방 심심해져요. 내가 세질수록 상대도 나를 더 잘 알게 해서, <strong>성장과 긴장이 같이 올라가게</strong> 했어요.</p>
+<h2 id="sec-4">한마디가 게임을 바꾼 과정</h2>
+<p>처음부터 완성된 기획서가 있던 게 아니에요. 만들어 보고, 해 보고, 느낀 점을 한마디씩 던지면서 커졌어요.</p>
+<div class="keep-words"><table>
+<thead>
+<tr>
+<th>내가 던진 말</th>
+<th>게임에 생긴 것</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>간단한 2.5D 액션게임을 만들자</td>
+<td>물 위의 검객, 적 물결, 거울 보스</td>
+</tr>
+<tr>
+<td>나 혼자 레벨업하는 기분이라 재밌다</td>
+<td>능력 쌓기, 쓰러뜨린 문지기를 부르는 물그림자, 다음 판까지 남는 강화</td>
+</tr>
+<tr>
+<td>기믹, 적, 전장, 랭킹이 있으면 내도 되겠다</td>
+<td>전장 3곳, 적 6종, 문지기 3종, 공개 랭킹</td>
+</tr>
+<tr>
+<td>랭커의 그림자랑 싸우면 어떨까</td>
+<td>그림자 대련</td>
+</tr>
+<tr>
+<td>휴대폰은 가로가 편하다고 알려 주자</td>
+<td>세로일 때만 뜨는 돌리기 안내</td>
+</tr>
+</tbody></table>
+</div><h2 id="sec-5">전장마다 싸우는 법이 다르게</h2>
+<p>배경만 바뀌면 새 전장이 아니에요. <strong>장소가 바뀌면 움직임도 바뀌어야 한다</strong>를 기준으로 잡았어요.</p>
+<div class="keep-words"><table>
+<thead>
+<tr>
+<th>전장</th>
+<th>규칙</th>
+<th>달라지는 생각</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>노을 못</td>
+<td>등불을 베면 터진다</td>
+<td>적을 어디로 모을까</td>
+</tr>
+<tr>
+<td>달밤 대숲</td>
+<td>바람이 분다</td>
+<td>언제 바람을 탈까</td>
+</tr>
+<tr>
+<td>얼음 못</td>
+<td>미끄러지고, 밀린 적끼리 부딪힌다</td>
+<td>어느 쪽으로 날릴까</td>
+</tr>
+</tbody></table>
+</div><p><img src="/blog/geoulmot/bamboo.jpg" alt="달밤 대숲에서 세 적에게 둘러싸인 장면"></p>
+<p>여기서 지킨 원칙이 하나 있어요. <strong>예고에는 벌만 두지 말고 보상을 붙인다.</strong> 바람이 온다고 알려 주고 피하게만 하면 귀찮은 일이 돼요. 바람 방향으로 뛰면 더 멀리 나가게 하면, 기다렸다가 쓰는 기회가 돼요.</p>
+<p><img src="/blog/geoulmot/ice.jpg" alt="얼음 못에서 물그림자를 부른 장면"></p>
+<h2 id="sec-6">그림자 대련: 규칙을 뒤집다</h2>
+<p>랭킹은 보통 숫자만 남아요. 여기서는 <strong>그 사람의 싸움 버릇</strong>이 남아요. 랭킹에서 이름을 고르면 그 사람 버릇대로 움직이는 그림자와 90초 동안 겨뤄요.</p>
+<p>그리고 역할이 뒤집혀요.</p>
+<div class="keep-words"><table>
+<thead>
+<tr>
+<th></th>
+<th>본편</th>
+<th>대련</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>읽는 쪽</td>
+<td>물속의 나</td>
+<td>나</td>
+</tr>
+<tr>
+<td>읽히는 쪽</td>
+<td>나</td>
+<td>상대의 그림자</td>
+</tr>
+<tr>
+<td>이기는 법</td>
+<td>내 버릇을 숨긴다</td>
+<td>상대 버릇을 알아챈다</td>
+</tr>
+</tbody></table>
+</div><p><img src="/blog/geoulmot/duel.jpg" alt="얼음 못에서 벌이는 그림자 대련"></p>
+<p>체력은 똑같이 맞췄어요. 레벨이 높아서 이기는 게 아니라 <strong>읽어서 이겨야</strong> 하니까요. 내가 접속하지 않은 동안에도 내 그림자는 다른 사람과 싸우고, 다시 들어오면 몇 번 싸워 몇 번 이겼는지 알려 줘요. 사람이 동시에 모이지 않아도 상대가 있는 느낌을 내려는 장치예요.</p>
+<h2 id="sec-7">기획이 맞는지 확인하기</h2>
+<p>&quot;읽으면 이긴다&quot;가 말뿐인지 보려고, 실력이 다른 자동 플레이 봇을 만들어 고수 그림자와 60번씩 싸우게 했어요.</p>
+<div class="diagram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 160" style="display:block;margin:16px auto;width:100%;max-width:440px;height:auto" role="img" aria-label="고수 그림자를 이긴 비율. 못하는 봇 7%, 보통 봇 58%, 버릇을 읽고 빈틈에만 때리는 봇 83%" font-family="inherit"><text x="0" y="22" font-size="14" font-weight="700" style="fill:var(--fg)">못하는 봇</text><text x="360" y="22" text-anchor="end" font-size="14" style="fill:var(--fg)">4/60승 · 7%</text><rect x="0" y="30" width="360" height="12" rx="3" style="fill:var(--line)"/><rect x="0" y="30" width="24" height="12" rx="3" style="fill:var(--muted)"/><text x="0" y="74" font-size="14" font-weight="700" style="fill:var(--fg)">보통 봇</text><text x="360" y="74" text-anchor="end" font-size="14" style="fill:var(--fg)">35/60승 · 58%</text><rect x="0" y="82" width="360" height="12" rx="3" style="fill:var(--line)"/><rect x="0" y="82" width="210" height="12" rx="3" style="fill:var(--muted)"/><text x="0" y="126" font-size="14" font-weight="700" style="fill:var(--fg)">버릇을 읽는 봇</text><text x="360" y="126" text-anchor="end" font-size="14" style="fill:var(--fg)">50/60승 · 83%</text><rect x="0" y="134" width="360" height="12" rx="3" style="fill:var(--line)"/><rect x="0" y="134" width="300" height="12" rx="3" style="fill:var(--accent)"/></svg></div><p>버릇을 읽고 빈틈에만 때리는 봇이 가장 많이 이겼어요. 마구 휘두르는 것보다 <strong>지켜보는 쪽이 유리하다</strong>는 뜻이에요. (고수 그림자는 테스트용으로 만든 상대예요.)</p>
+<p>확인하다가 고친 것도 많아요.</p>
+<ul>
+<li>그림자가 처음에는 전부 졌어요. 더 과감하게 덤비고, 몰리면 빠져나가게 바꿨어요.</li>
+<li>거울 보스가 너무 빨리 쓰러져서 버릇을 읽는 장면이 거의 안 나왔어요. 체력과 읽는 횟수를 늘렸어요.</li>
+<li>대숲의 두 자객에서 난이도가 갑자기 뛰어서 낮췄어요.</li>
+</ul>
+<h2 id="sec-8">아직 모르는 것</h2>
+<ul>
+<li>위 숫자는 <strong>봇이 잰 값</strong>이에요. 사람이 얼마나 재밌어하는지는 아직 재지 못했어요.</li>
+<li>본편은 봇 기준으로 어려운 편이에요. 처음 하는 사람이 어디서 그만두는지 봐야 해요.</li>
+<li>여러 종류의 실제 휴대폰에서 소리와 속도를 확인하는 일이 남았어요.</li>
+</ul>
+<h2 id="sec-9">들어간 기술 (목차만)</h2>
+<ol>
+<li><strong>three.js</strong> — 브라우저에서 3D 공간을 그린다</li>
+<li><strong>셰이더</strong> — 물에 비친 모습을 흔든다</li>
+<li><strong>코드로 그린 픽셀 캐릭터</strong> — 그림 파일 없이 움직인다</li>
+<li><strong>게임 루프</strong> — 1초에 60번 세상을 갱신한다</li>
+<li><strong>상태 기계</strong> — 적이 &quot;준비 → 공격 → 빈틈&quot;을 오간다</li>
+<li><strong>버릇 세기</strong> — 최근 행동의 비율로 다음을 예측한다</li>
+<li><strong>Web Audio</strong> — 소리 파일 없이 효과음을 만든다</li>
+<li><strong>터치 조작</strong> — 휴대폰에서 두 손으로 움직인다</li>
+<li><strong>Cloudflare Workers + D1</strong> — 랭킹을 받고, 검사하고, 저장한다</li>
+<li><strong>자동 플레이 봇</strong> — 난이도와 고장을 확인한다</li>
+</ol>
+<p>하나씩 쉽게 풀어 쓴 글은 따로 있어요 → <strong><a href="/blog/geoulmot-study/">거울못 공부 노트</a></strong></p>
+<p><small>픽셀 캐릭터를 그리는 원리는 공개 프로젝트 <a href="https://github.com/xikhar/pixelcore">Pixelcore</a>(MIT)를 참고했고, 코드는 새로 썼어요.</small></p>
+</div>
+</section>
+</main>
+<footer><p>© 조상혁</p></footer>
+</body>
+</html>
