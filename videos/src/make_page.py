@@ -39,9 +39,10 @@ ITEMS = [
  ('33-lemo-opuscar', '커피 한 잔: 자동차 광고', 'retro', '원두를 싣고 달리는 레트로 포스터풍 광고', 'Canvas', None),
  ('34-stickman-video-director', '커피 한 잔: 스틱맨', 'hand', '배터리 3%인 스틱맨이 커피로 충전됨', 'Canvas', None),
  ('35-claude-animated-shorts', '커피 한 잔: 3D 쇼츠', 'three', '3D 주방에서 원두 캐릭터가 커피가 됨', 'Three.js', None),
+ ('36_riso-potato-bicycle', '노을 자전거, 리소그래프', 'retro', '잉크 4색 망점과 어긋난 색판으로 찍은 박스감자의 노을 라이딩', 'Canvas + WebGL', None),
 ]
 # 16:9 가로 영상 (두 칸 폭으로 표시)
-WIDE = {'31-claude-animation-skills', '32-explainer-video', '33-lemo-opuscar', '34-stickman-video-director'}
+WIDE = {'31-claude-animation-skills', '32-explainer-video', '33-lemo-opuscar', '34-stickman-video-director', '36_riso-potato-bicycle'}
 SRC = 'https://github.com/sang-mil/sang-mil.github.io/blob/main/videos/src/'
 e = html.escape
 cards = []
