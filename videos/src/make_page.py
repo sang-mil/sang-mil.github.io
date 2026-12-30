@@ -40,6 +40,22 @@ ITEMS = [
  ('34-stickman-video-director', '커피 한 잔: 스틱맨', 'hand', '배터리 3%인 스틱맨이 커피로 충전됨', 'Canvas', None),
  ('35-claude-animated-shorts', '커피 한 잔: 3D 쇼츠', 'three', '3D 주방에서 원두 캐릭터가 커피가 됨', 'Three.js', None),
  ('36_riso-potato-bicycle', '노을 자전거, 리소그래프', 'retro', '잉크 4색 망점과 어긋난 색판으로 찍은 박스감자의 노을 라이딩', 'Canvas + WebGL', None),
+ ('37-spritestack', '스프라이트 스태킹 마을', 'retro', '납작한 도트 그림을 층층이 쌓아 3D처럼', 'Python', '2d/craft.py'),
+ ('38-knit', '털실 뜨개 겨울', 'hand', '한 줄씩 떠지는 니트 속 양 한 마리', 'Python', '2d/craft.py'),
+ ('39-ps1', 'PS1 새벽 골목', 'three', '떨리는 폴리곤, 일그러진 텍스처, 낮은 해상도', 'Three.js', 'three/craft.js'),
+ ('40-chalk', '분필 파스텔 노을', 'hand', '칠판 위에 문질러 그린 바다와 연', 'Python', '2d/craft.py'),
+ ('41-pinscreen', '핀스크린', 'retro', '바늘 2만 개의 그림자로 만든 달, 눈, 새', 'Python', '2d/craft.py'),
+ ('42-marionette', '마리오네트', 'three', '줄 일곱 개에 매달린 나무 인형의 춤', 'Three.js', 'three/craft.js'),
+ ('43-cubism', '큐비즘 기타', 'hand', '정물이 조각나 여러 시점으로 겹침', 'Python', '2d/artists.py'),
+ ('44-bauhaus', '바우하우스 포스터', 'retro', '원, 삼각, 사각이 박자에 맞춰 돌고 조립됨', 'Python', '2d/artists.py'),
+ ('45-artnouveau', '아르누보 공작', 'retro', '덩굴 곡선과 금테 아치, 펼쳐지는 꼬리깃', 'Python', '2d/artists.py'),
+ ('46-doubleexposure', '이중노출 숲', 'retro', '옆얼굴 안에서 해가 뜨고 밤이 옴', 'Python', '2d/artists.py'),
+ ('47-oneline', '한 줄 그림', 'hand', '한 번도 떼지 않고 집, 고양이, 자전거, 커피까지', 'Python', '2d/artists.py'),
+ ('48-origami', '종이접기 비행기', 'three', '접는 선마다 실제로 접히는 종이가 날아오름', 'Three.js', 'three/craft.js'),
+ ('49-lipsync', '립싱크: 콩이와 톡이', 'three', '대사의 모음에서 입 모양과 목소리를 만듦', 'Three.js', 'three/craft.js'),
+ ('50-voxdoc', '종이 다큐: 버스는 왜 몰려올까', 'info', '증거판을 카메라로 훑고 브라운관으로 빠져나옴', 'Python', '2d/story.py'),
+ ('51-samescene', '한 장면 여덟 화풍', 'retro', '같은 바다를 평면, 픽셀, 연필, 분필, 뜨개, 망점, 네온, 수채화로', 'Python', '2d/story.py'),
+ ('52-nighttrain', '밤기차 창밖', 'retro', '설원, 건널목, 터널, 도시가 흐르는 픽셀 창가', 'Python', '2d/craft.py'),
 ]
 # 16:9 가로 영상 (두 칸 폭으로 표시)
 WIDE = {'31-claude-animation-skills', '32-explainer-video', '33-lemo-opuscar', '34-stickman-video-director', '36_riso-potato-bicycle'}
