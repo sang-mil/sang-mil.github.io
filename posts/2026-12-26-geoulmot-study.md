@@ -9,7 +9,7 @@ summary: AI와 함께 만든 게임을 나중에 내 것으로 만들기 위한 
 
 ## 이 노트 쓰는 법
 
-1. [게임](https://geoulmot.sangmil6369.workers.dev)을 PC 크롬으로 열고 `Ctrl + U`를 눌러 소스를 봐요. (맥은 `⌘ + ⌥ + U`)
+1. [게임](https://geoulmot.pages.dev)을 PC 크롬으로 열고 `Ctrl + U`를 눌러 소스를 봐요. (맥은 `⌘ + ⌥ + U`)
 2. `Ctrl + F`로 아래 **찾을 말**을 검색해요.
 3. 전부 읽지 말고, **작은 연습** 하나만 해 봐요. 빈 HTML 파일 하나면 돼요.
 

@@ -25,7 +25,7 @@ export const content = {
       summary: '물에 비친 내가 내 버릇을 배워서 덤벼 오는 2.5D 액션게임. 강해질수록 물속의 나도 강해지고, 랭킹에 오른 사람의 그림자와는 거꾸로 내가 상대의 버릇을 읽어 싸워요.',
       stack: ['게임 기획', 'Three.js', 'Web Audio', 'Cloudflare Workers', 'D1'],
       links: [
-        { label: '플레이', url: 'https://geoulmot.sangmil6369.workers.dev' },
+        { label: '플레이', url: 'https://geoulmot.pages.dev' },
         { label: '기획 노트', url: 'https://sang-mil.github.io/blog/geoulmot/' },
         { label: '공부 노트', url: 'https://sang-mil.github.io/blog/geoulmot-study/' },
       ],
@@ -35,21 +35,21 @@ export const content = {
       title: 'FloraVerse',
       summary: '상황을 한 문장으로 적으면 어울리는 꽃말을 골라, 하루 한 번 링크로 꽃을 보내는 서비스. 꽃을 직접 그려서 보낼 수도 있어요.',
       stack: ['JavaScript', 'Cloudflare Workers', 'D1', 'Workers AI', 'Three.js'],
-      links: [{ label: '라이브', url: 'https://floraverse.sangmil6369.workers.dev' }, gh('sang-mil', 'floraverse')],
+      links: [{ label: '라이브', url: 'https://floraverse.pages.dev' }, gh('sang-mil', 'floraverse')],
     },
     {
       id: 'flower-rx',
       title: '오다 그렸다',
       summary: '아무 말이나 적으면 모르는 사람이 3D 꽃을 그려서 툭 건네는 웹사이트. 꽃잎 한 장만 그리면 3D 꽃이 피고, 친구와 나란히 비교할 수 있어요.',
       stack: ['Three.js', 'JavaScript', 'Cloudflare Workers', 'SQLite'],
-      links: [{ label: '라이브', url: 'https://flower-rx.sangmil6369.workers.dev' }, gh('sang-mil', 'flower-rx')],
+      links: [{ label: '라이브', url: 'https://flower-rx.pages.dev' }, gh('sang-mil', 'flower-rx')],
     },
     {
       id: 'travel-map',
       title: '여행 노선도',
       summary: '여행지만 고르면 일정을 짜고, 하루 동선을 지도로 보여 주고, 가이드 PDF까지 만들어 주는 웹앱. 규칙과 공개 데이터로 먼저 만들고, 안 될 때만 AI를 불러요.',
       stack: ['Python', 'Flask', 'JavaScript', 'Canvas', 'Cloudflare Workers'],
-      links: [{ label: '라이브', url: 'https://travel-map.sangmil6369.workers.dev' }, gh('sang-mil', 'travel-map')],
+      links: [{ label: '라이브', url: 'https://travel-nosundo.pages.dev' }, gh('sang-mil', 'travel-map')],
     },
     {
       id: 'mwomeog',
